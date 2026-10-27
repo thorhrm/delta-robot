@@ -30,11 +30,11 @@ For our custom project we propose the idea of an delta robot. Since the area bet
 
 ✅ Mark it as a private repository when creating it.
 
-❌ All students have to clone the repository to their computer, configure their git client with their full name and the e-mail address they use, and push a commit they made.
+✅ All students have to clone the repository to their computer, configure their git client with their full name and the e-mail address they use, and push a commit they made.
 
-❌ You will need to jointly create a file named README.md in the root directory of your repository (no sub-folder needed).
+✅ You will need to jointly create a file named README.md in the root directory of your repository (no sub-folder needed).
 
-❌ Add the name of your project and members list to this file. Top tip: each student can add their own name as their one compulsory commit!
+✅ Add the name of your project and members list to this file. Top tip: each student can add their own name as their one compulsory commit!
 
 ✅ Make sure to use Markdown language to write this file.
 
@@ -69,7 +69,7 @@ For our custom project we propose the idea of an delta robot. Since the area bet
 - No measurements provided on the sketch.
 
 ## Project members
-<<<<<<< HEAD
+
 * Marko Pohlak
 * Aston Parol
 * Markus Leppoja
