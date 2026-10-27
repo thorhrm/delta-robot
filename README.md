@@ -1,10 +1,13 @@
 # Project D
-## *Group 22*
+
+## _Group 22_
 
 ## Description
-For our custom project we propose the idea of an delta robot. Since the area between input and output is 700mm the arm would need to be pretty big to reach to both of these points. So we though of making 2 conveyor belts where the balls move. The first one will be lower where the balls come in and the second one will be higher so they can move into the output tube. The arms job is to detect the balls with a camera and then grab a ball and move it to the higher conveyor. The grabbing and be with a grabber or a suction-cup, since all the balls are not magnetic we could not use electromagnets for that. 
+
+For our custom project we propose the idea of an delta robot. Since the area between input and output is 700mm the arm would need to be pretty big to reach to both of these points. So we though of making 2 conveyor belts where the balls move. The first one will be lower where the balls come in and the second one will be higher so they can move into the output tube. The arms job is to detect the balls with a camera and then grab a ball and move it to the higher conveyor. The grabbing and be with a grabber or a suction-cup, since all the balls are not magnetic we could not use electromagnets for that.
 
 ## Visuals
+
 ![Initial sketch](./visuals/g22_project_sketch_v0.jpg)
 
 ## TO-DO list
@@ -27,13 +30,13 @@ For our custom project we propose the idea of an delta robot. Since the area bet
 
 ✅ Mark it as a private repository when creating it.
 
-❌ All students have to clone the repository to their computer, configure their git client with their full name and the e-mail address they use, and push a commit they made.
+✅ All students have to clone the repository to their computer, configure their git client with their full name and the e-mail address they use, and push a commit they made.
 
-❌ You will need to jointly create a file named README.md in the root directory of your repository (no sub-folder needed).
+✅ You will need to jointly create a file named README.md in the root directory of your repository (no sub-folder needed).
 
-❌ Add the name of your project and members list to this file. Top tip: each student can add their own name as their one compulsory commit!
+✅ Add the name of your project and members list to this file. Top tip: each student can add their own name as their one compulsory commit!
 
-✅ Make sure to use Markdown language to write this file. 
+✅ Make sure to use Markdown language to write this file.
 
 ### Project sketch
 
@@ -54,18 +57,20 @@ For our custom project we propose the idea of an delta robot. Since the area bet
 ❌ (**For the next deadline**) Start thinking about how you are going to divide the tasks and what you need for the project as you will need this information for the deadline a week later.
 
 ### Common pitfalls
-* Late submission
-* Leave ample time for yourself to complete the tasks. We will not be there to help you if you leave it to the last minute.
-* Take time to find/install git - you might need a bit more time than you initially think to get everything set up.
-* Commits created via the web interface do not count towards the requirement of at least one commit from each student!
-* Each student is asked to make one commit from their local copy of the repository.
-* Name and e-mail configured incorrectly for the local git client.
-* Points are individual e.g. if you do not commit, then you get fewer points than the other students.
-* Commit is not visible on the main branch - this means that we do not count it for the deadline.
-* No measurements provided on the sketch.
+
+- Late submission
+- Leave ample time for yourself to complete the tasks. We will not be there to help you if you leave it to the last minute.
+- Take time to find/install git - you might need a bit more time than you initially think to get everything set up.
+- Commits created via the web interface do not count towards the requirement of at least one commit from each student!
+- Each student is asked to make one commit from their local copy of the repository.
+- Name and e-mail configured incorrectly for the local git client.
+- Points are individual e.g. if you do not commit, then you get fewer points than the other students.
+- Commit is not visible on the main branch - this means that we do not count it for the deadline.
+- No measurements provided on the sketch.
 
 ## Project members
+
 * Marko Pohlak
-* 
-* 
-* 
+* Aston Parol
+* Markus Leppoja
+* Thor Härm
