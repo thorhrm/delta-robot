@@ -69,8 +69,8 @@ For our custom project we propose the idea of an delta robot. Since the area bet
 - No measurements provided on the sketch.
 
 ## Project members
-
-- Marko Pohlak
-- Aston Parol
-- Markus Leppoja
--
+<<<<<<< HEAD
+* Marko Pohlak
+* Aston Parol
+* Markus Leppoja
+* Thor Härm
