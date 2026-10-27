@@ -66,6 +66,6 @@ For our custom project we propose the idea of an delta robot. Since the area bet
 
 ## Project members
 * Marko Pohlak
-* 
+* Aston Parol
 * 
 * 
