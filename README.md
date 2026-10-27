@@ -1,93 +1,71 @@
 # Project D
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.ut.ee/loti/05.010/projects-26-27a/g22/project-d.git
-git branch -M master
-git push -uf origin master
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.ut.ee/loti/05.010/projects-26-27a/g22/project-d/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+## *Group 22*
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+For our custom project we propose the idea of an delta robot. Since the area between input and output is 700mm the arm would need to be pretty big to reach to both of these points. So we though of making 2 conveyor belts where the balls move. The first one will be lower where the balls come in and the second one will be higher so they can move into the output tube. The arms job is to detect the balls with a camera and then grab a ball and move it to the higher conveyor. The grabbing and be with a grabber or a suction-cup, since all the balls are not magnetic we could not use electromagnets for that. 
 
 ## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+![Initial sketch](./visuals/g22_project_sketch_v0.jpg)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## TO-DO list
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Discord message
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+✅Everyone should have joined the Discord server by now
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+✅Each student now has to make at least one post in the project channel
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Create repo and commit
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+#### What you need to do after you meet your groupmates on Discord and get GitLab access from your instructor
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+✅ Create one shared repository under your GitLab group.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+✅ Make sure you choose a presentable and distinguishable name for the project. This means that it cannot simply be "Course project" or the name we use in the proposed topics lists since multiple groups might be doing the same project.
 
-## License
-For open source projects, say how it is licensed.
+✅ There will only be one repository per project group.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+✅ Mark it as a private repository when creating it.
+
+❌ All students have to clone the repository to their computer, configure their git client with their full name and the e-mail address they use, and push a commit they made.
+
+❌ You will need to jointly create a file named README.md in the root directory of your repository (no sub-folder needed).
+
+❌ Add the name of your project and members list to this file. Top tip: each student can add their own name as their one compulsory commit!
+
+✅ Make sure to use Markdown language to write this file. 
+
+### Project sketch
+
+❌ Make sure that all of the students in the group understand what your project is about. Ask your instructor when in doubt.
+
+❌ You will need to draw a sketch of your assigned project. It can either be on paper, done using sketching software or drawn on a whiteboard.
+
+❌ The sketch has to include the entry and exit points for the ball and rough measurements for the elements.
+
+❌ The flow of the balls has to be left (inlet) to right (outlet) on the sketch.
+
+❌ You will need to provide at least both the side and top view of your project.
+
+❌ It does not need to be a full-blown technical drawing - but it should have more detail than your sketch for the topic proposal.
+
+❌ Add the sketch to your repository using the name that matches the template g0x_project_sketch_v1 where g0x is your group number (e.g. g07_project_sketch_v1.png or g07_project_sketch_v1.jpg). You can add other file formats alongside the .png/.jpg, but please provide a .png/.jpg for easier viewing.
+
+❌ (**For the next deadline**) Start thinking about how you are going to divide the tasks and what you need for the project as you will need this information for the deadline a week later.
+
+### Common pitfalls
+* Late submission
+* Leave ample time for yourself to complete the tasks. We will not be there to help you if you leave it to the last minute.
+* Take time to find/install git - you might need a bit more time than you initially think to get everything set up.
+* Commits created via the web interface do not count towards the requirement of at least one commit from each student!
+* Each student is asked to make one commit from their local copy of the repository.
+* Name and e-mail configured incorrectly for the local git client.
+* Points are individual e.g. if you do not commit, then you get fewer points than the other students.
+* Commit is not visible on the main branch - this means that we do not count it for the deadline.
+* No measurements provided on the sketch.
+
+## Project members
+* Marko Pohlak
+* 
+* 
+* 
