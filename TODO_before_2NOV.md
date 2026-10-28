@@ -31,4 +31,4 @@ Item list for delta arm and rough overview what the conveyor should need.
 * ...
 
 ## Sketch
-Marko makes the rough sketch, with measurments
+✅ Marko makes the rough sketch, with measurments

@@ -8,7 +8,8 @@ The balls flow in from the left side, then a conveyor belts the balls up and mov
 
 ## Visuals
 
-![Initial sketch](./visuals/g22_project_sketch_v0.jpg)
+![Side view](./visuals/g22_project_sketch_side_v1.png)
+![Down view](./visuals/g22_project_sketch_down_v1.png)
 
 ## TO-DO list
 
@@ -42,17 +43,17 @@ The balls flow in from the left side, then a conveyor belts the balls up and mov
 
 ✅ Make sure that all of the students in the group understand what your project is about. Ask your instructor when in doubt.
 
-❌ You will need to draw a sketch of your assigned project. It can either be on paper, done using sketching software or drawn on a whiteboard.
+✅ You will need to draw a sketch of your assigned project. It can either be on paper, done using sketching software or drawn on a whiteboard.
 
-❌ The sketch has to include the entry and exit points for the ball and rough measurements for the elements.
+✅ The sketch has to include the entry and exit points for the ball and rough measurements for the elements.
 
-❌ The flow of the balls has to be left (inlet) to right (outlet) on the sketch.
+✅ The flow of the balls has to be left (inlet) to right (outlet) on the sketch.
 
-❌ You will need to provide at least both the side and top view of your project.
+✅ You will need to provide at least both the side and top view of your project.
 
-❌ It does not need to be a full-blown technical drawing - but it should have more detail than your sketch for the topic proposal.
+✅ It does not need to be a full-blown technical drawing - but it should have more detail than your sketch for the topic proposal.
 
-❌ Add the sketch to your repository using the name that matches the template g0x_project_sketch_v1 where g0x is your group number (e.g. g07_project_sketch_v1.png or g07_project_sketch_v1.jpg). You can add other file formats alongside the .png/.jpg, but please provide a .png/.jpg for easier viewing.
+✅ Add the sketch to your repository using the name that matches the template g0x_project_sketch_v1 where g0x is your group number (e.g. g07_project_sketch_v1.png or g07_project_sketch_v1.jpg). You can add other file formats alongside the .png/.jpg, but please provide a .png/.jpg for easier viewing.
 
 ✅ (**For the next deadline**) Start thinking about how you are going to divide the tasks and what you need for the project as you will need this information for the deadline a week later.
 
