@@ -8,7 +8,8 @@ The balls flow in from the left side, then a conveyor belts the balls up and mov
 
 ## Visuals
 
-![Initial sketch](./visuals/g22_project_sketch_side_v1.png)
+![Side view](./visuals/g22_project_sketch_side_v1.png)
+![Down view](./visuals/g22_project_sketch_down_v1.png)
 
 ## TO-DO list
 
