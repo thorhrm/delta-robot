@@ -23,6 +23,13 @@ What kind of design to use.
 
 What materials?
 
+* 3d printed bicep, forearm, end effector, base
+* 3x stepper motor
+* 3x stepper driver
+* bolts?
+* 3x button for bicep homing
+* ...
+
 How do wire it?
 
 Item list for delta arm and rough overview what the conveyor should need.

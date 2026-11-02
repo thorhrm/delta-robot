@@ -6,6 +6,25 @@
 
 The balls flow in from the left side, then a conveyor belts the balls up and moves them to a platform, where the balls scatter. Underneath the platform there is a camera. The platform will be transparent, so the camera can detect where the balls are. That info will be picked up by the delta arm. It then moves to that position and picks the balls up and transports them to the funnel on the right side, where the balls will continue with their fabulous journey.
 
+## Components list
+
+| Item | Link to the item | Quantity by students | Quantity by instructors | Production method | Total |
+| ---- | ---------------- | --------------: | --------------------: | -------: | :---: |
+| Stepper motor SM-42BYG011-25 |  | 0 | 3 | N/A | 3 |
+| A4988 stepper driver |  | 0 | 3 | N/A | 3 |
+| Electrolytic capacitor 100 µF |  | 0 | 3 | N/A | 3 |
+| Snap switch | https://www.lemona.ee/en/snap-switch-on-on-nonfixed-3pins-5a-250vac-spdt-20x17-5x6-4mm-soldered-connectors-with-lever-highly.html | 0 | 3 | N/A | 3 |
+| Logitech C170 webcam |  | 0 | 1 | N/A | 1 |
+| RaspberryPi 3B+ |  | 0 | 1 | N/A | 1 |
+| SD-card |  | 0 | 1 | N/A | 1 |
+| SD-card adapter |  | 0 | 1 | N/A | 1 |
+| 12V Power supply at least 8A to be safe | https://www.oomipood.ee/en/product/lrs_150_12_toiteplokk_12vdc_12_5a_150w_ip20_mean_well | 0 | 1 | N/A | 1 |
+| Power cable | https://www.oomipood.ee/en/product/cegl11918bk_230vac_toitejuhe_h05vv_f_3g0_75_1_5m_must_neopreen | 0 | 1 | N/A | 1 |
+| Step-down converter | https://www.oomipood.ee/en/product/toitemoodul_dcdc_cvcc_stepdown_532v12730v_5a_led | 0 | 1 | N/A | 1 |
+
+
+**SUCTION CUP STUFF, CONVEYER, LCD?, WIRES NEEDS TO BE ADDED**
+
 ## Visuals
 
 ![Side view](./visuals/g22_project_sketch_side_v1.png)
