@@ -24,7 +24,16 @@ The balls flow in from the left side, then a conveyor belts the balls up and mov
 | Continuous servo with servo arms |  | 0 | 2 | N/A | 2 |
 | Plywood for the conveyor wall |  | 0 | 600x300mm | Built in workshop | 600x300mm |
 | Conveyor segments |  | 0 | TBA | 3D printing | TBA |
-
+| Vacuum pump | | 0 | 1 | N/A | 1 |
+| Solenoid valve | | 1 | N/A | 1 |
+| Vacuum filter | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
+| Suction Cup | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
+| Pneumatic tubing | https://hpcontrol.ee/przewod-waz-pneumatyczny-poliuretanowy-pu-4-2-5-mm-1mb-niebieski.html | 0 | 5 meters | N/A | 5 meters
+| Pneumatic connectors | | 1 | N/A | 1 |
+| MOSFET | | 2 | N/A | 2 |
+| MOSFET driver | | 0 | 1 | N/A | 1 |
+| Jumper Wires | | 0 | N/A | N/A | N/A |
+| Diodes| | 0 | 4 | N/A | 4 |
 
 **SUCTION CUP STUFF, CONVEYER, LCD?, WIRES NEEDS TO BE ADDED**
 
