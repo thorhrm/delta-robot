@@ -57,8 +57,8 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | Power cable | https://www.oomipood.ee/en/product/cegl11918bk_230vac_toitejuhe_h05vv_f_3g0_75_1_5m_must_neopreen | 0 | 1 | N/A | 1 |
 | Step-down converter | https://www.oomipood.ee/en/product/toitemoodul_dcdc_cvcc_stepdown_532v12730v_5a_led | 0 | 1 | N/A | 1 |
 | Continuous servo with servo arms |  | 0 | 2 | N/A | 2 |
-| Plywood for the conveyor wall |  | 0 | ? | Built in workshop | ? |
-| Conveyor segments |  | 0 | ? | 3D printing | ? |
+| Plywood for the conveyor wall |  | 0 | 600x300mm | Built in workshop | 600x300mm |
+| Conveyor segments |  | 0 | TBA | 3D printing | TBA |
 
 
 **SUCTION CUP STUFF, CONVEYER, LCD?, WIRES NEEDS TO BE ADDED**
@@ -79,7 +79,10 @@ Overview
 Updated sketch
 
 * Weekly update
+<<<<<<< HEAD
 
+=======
+>>>>>>> ec5bfdf (new TO-DO)
 
 ### Common pitfalls
 
