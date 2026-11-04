@@ -27,10 +27,10 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | Step-down converter | https://www.oomipood.ee/en/product/toitemoodul_dcdc_cvcc_stepdown_532v12730v_5a_led | 0 | 1 | N/A | 1 |
 | Continuous servo with servo arms | from hardware list | 0 | 2 | N/A | 2 |
 | Plywood for the conveyor wall |  | 0 | 600x300mm | Built in workshop | 600x300mm |
-| Conveyor segments | custom design | 0 | TBA | 3D printing | TBA |
-| Vacuum pump | from hardware list | 0 | 1 | N/A | 1 |
-| Solenoid valve | from hardware list | 0 | 1 | N/A | 1 |
-| Vacuum filter |  | 0 | 1 | N/A | 1
+| Conveyor segments |  | 0 | TBA | 3D printing | TBA |
+| Vacuum pump | | 0 | 1 | N/A | 1 |
+| Solenoid valve | | 0 | 1 | N/A | 1 |
+| Vacuum filter | https://fipa.com/en-EE/variant/71-000 | 0 | 1 | N/A | 1
 | Suction Cup | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
 | Pneumatic tubing | https://hpcontrol.ee/przewod-waz-pneumatyczny-poliuretanowy-pu-4-2-5-mm-1mb-niebieski.html | 0 | 5 meters | N/A | 5 meters
 | Pneumatic connectors | | 0 | 1 | N/A | 1 |
