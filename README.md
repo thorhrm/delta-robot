@@ -58,6 +58,7 @@ Updated sketch
 
 * Weekly update
 
+
 ### Common pitfalls
 
 * Not adding the quantities for the items needed in the components list.
