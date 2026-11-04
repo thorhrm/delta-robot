@@ -47,6 +47,7 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | Micro USB (Male) - USB A (Male) |  | 0 | 1 | N/A | 1 |
 | HDMI cable | | 0 | 1 | N/A | 1 |
 | Paperclips | | 0 | ~100 | N/A | ~100 |
+| X-aluminium profile | | 0 | 2.5m | N/A | 2.5m |
 
 ## Visuals
 
