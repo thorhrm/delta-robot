@@ -6,7 +6,7 @@
 
 Our project is to design and build an automated ball-sorting system using a delta robot. Balls will enter the system through a predefined inlet pipe and land on a conveyor belt, which transports them to a designated tray within the delta robot's working area. The delta robot will pick up the balls individually using a vacuum suction cup attached to the arm of the delta robot and place them into a predefined outlet pipe.
 
-We plan to use a Raspberry Pi as the main computer, connected to a camera that monitors the tray and detects the positions of the balls using computer vision. The detected positions will be be converted from camera coordinates into the robot's coordinate system. The robot's movement will be controlled using inverse kinematics and three stepper motors. For gripping the balls, we plan to use a small 12 V vacuum pump connected to a silicone suction cup through a solenoid valve. This will allow the robot to pick up and release the balls when needed.
+We plan to use a Raspberry Pi as the main computer, connected to a camera that monitors the tray and detects the positions of the balls using computer vision. The detected positions will be be converted from camera coordinates into the robot's coordinate system. The robot's movement will be controlled using inverse kinematics and three stepper motors. For gripping the balls, we plan to use a small 12 V vacuum pump connected to a silicone suction cup through a solenoid valve. This will allow the robot to pick up and release the balls when needed. The tube will run to the end effector in the center of delta robots arm so it does not get in the way of the movement. All cables that are needed at the top of the robot, will move there attached to the support leg. To make sure the stepper motors know their location after turning on, we will be using micro switches to home the motors.
 
 The project will involve designing, 3D-printing and assembling the mechanical structure of the delta robot and the conveyor belt, implementing the control software using Python, integrating the camera and vacuum system and testing the sorting process. The end goal would be to create a system that can autonomously detect, pick up and transfer balls from the conveyor belt to the outlet pipe.
 
@@ -51,28 +51,17 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 
 ## Visuals
 
-![Side view](./visuals/g22_project_sketch_side_v1.png)
-![Down view](./visuals/g22_project_sketch_down_v1.png)
+### Side view
 
-## TO-DO list
+![Side view](./visuals/g22_project_sketch_side_v2.png)
 
-Component list
+### Top view
 
-Updated sketch
+![Top view](./visuals/g22_project_sketch_top_v2.png)
 
+### Angle view
 
-### Common pitfalls
-
-* Not adding the quantities for the items needed in the components list.
-* Not considering the wiring and power requirements of your robot in the component list.
-* You have to go shopping for the project on your own if you do not add a detailed component list for the course project.
-* It is still possible that you need to get some of your own hardware. Not telling us might just make your list longer.
-* Your commits are not visible on the main branch - this means that we do not count them for the deadline.
-* Your Readme file does not render nicely on GitLab - check your syntax after pushing the changes to the document.
-* The project overview section is mostly a copy from the proposed topics section. You need to explain the project in your own words.
-* You create a merge conflict and force a solution such that there will be a lot of no-use characters in your final version.
-* When you get a merge conflict, take time to resolve it. Reading through the output that git gives you is a good starting point.
-* The top and side view in the updated sketch mix elements from various views.
+![Angle view](./visuals/g22_project_sketch_angle_v2.png)
 
 ## Project members
 
