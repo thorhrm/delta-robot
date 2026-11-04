@@ -4,7 +4,11 @@
 
 ## Description
 
-The balls flow in from the left side, then a conveyor belts the balls up and moves them to a platform, where the balls scatter. Underneath the platform there is a camera. The platform will be transparent, so the camera can detect where the balls are. That info will be picked up by the delta arm. It then moves to that position and picks the balls up and transports them to the funnel on the right side, where the balls will continue with their fabulous journey.
+Our project is to design and build an automated ball-sorting system using a delta robot. Balls will enter the system through a predefined inlet pipe and land on a conveyor belt, which transports them to a designated tray within the delta robot's working area. The delta robot will pick up the balls individually using a vacuum suction cup attached to the arm of the delta robot and place them into a predefined outlet pipe.
+
+We plan to use a Raspberry Pi as the main computer, connected to a camera that monitors the tray and detects the positions of the balls using computer vision. The detected positions will be be converted from camera coordinates into the robot's coordinate system. The robot's movement will be controlled using inverse kinematics and three stepper motors. For gripping the balls, we plan to use a small 12 V vacuum pump connected to a silicone suction cup through a solenoid valve. This will allow the robot to pick up and release the balls when needed.
+
+The project will involve designing, 3D-printing and assembling the mechanical structure of the delta robot and the conveyor belt, implementing the control software using Python, integrating the camera and vacuum system and testing the sorting process. The end goal would be to create a system that can autonomously detect, pick up and transfer balls from the conveyor belt to the outlet pipe.
 
 ## Components list
 
