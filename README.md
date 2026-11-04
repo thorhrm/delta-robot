@@ -46,6 +46,7 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | Prototype board | https://www.oomipood.ee/product/makettplaat_90150mm_eraldi | 0 | 2 | N/A | 2 |
 | Micro USB (Male) - USB A (Male) |  | 0 | 1 | N/A | 1 |
 | HDMI cable | | 0 | 1 | N/A | 1 |
+| Paperclips | | 0 | ~100 | N/A | ~100 |
 
 ## Visuals
 
