@@ -39,7 +39,7 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | Jumper Wires | | 0 | N/A | N/A | N/A |
 | Diodes| | 0 | 4 | N/A | 4 |
 
-**SUCTION CUP STUFF, CONVEYER, LCD?, WIRES NEEDS TO BE ADDED**
+**CONVEYER & WIRES NEEDS TO BE ADDED**
 
 ## Visuals
 
