@@ -14,32 +14,38 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 
 | Item | Link to the item | Quantity by students | Quantity by instructors | Production method | Total |
 | ---- | ---------------- | --------------: | --------------------: | -------: | :---: |
-| Stepper motor SM-42BYG011-25 |  | 0 | 3 | N/A | 3 |
-| A4988 stepper driver |  | 0 | 3 | N/A | 3 |
-| Electrolytic capacitor 100 µF |  | 0 | 3 | N/A | 3 |
+| Stepper motor SM-42BYG011-25 | from hardware list | 0 | 3 | N/A | 3 |
+| A4988 stepper driver | from hardware list | 0 | 3 | N/A | 3 |
+| Electrolytic capacitor 100 µF | https://www.oomipood.ee/en/product/100_25pht_100uf_25v_105c_6_11mm | 0 | 3 | N/A | 3 |
 | Snap switch | https://www.lemona.ee/en/snap-switch-on-on-nonfixed-3pins-5a-250vac-spdt-20x17-5x6-4mm-soldered-connectors-with-lever-highly.html | 0 | 3 | N/A | 3 |
-| Logitech C170 webcam |  | 0 | 1 | N/A | 1 |
-| RaspberryPi 3B+ |  | 0 | 1 | N/A | 1 |
-| SD-card |  | 0 | 1 | N/A | 1 |
-| SD-card adapter |  | 0 | 1 | N/A | 1 |
-| 12V Power supply at least 8A to be safe | https://www.oomipood.ee/en/product/lrs_150_12_toiteplokk_12vdc_12_5a_150w_ip20_mean_well | 0 | 1 | N/A | 1 |
+| Logitech C170 webcam | from hardware list | 0 | 1 | N/A | 1 |
+| RaspberryPi 3B+ | from hardware list | 0 | 1 | N/A | 1 |
+| SD-card | from hardware list | 0 | 1 | N/A | 1 |
+| SD-card adapter | from hardware list | 0 | 1 | N/A | 1 |
+| 12V Power supply | https://www.oomipood.ee/en/product/lrs_150_12_toiteplokk_12vdc_12_5a_150w_ip20_mean_well | 0 | 1 | N/A | 1 |
 | Power cable | https://www.oomipood.ee/en/product/cegl11918bk_230vac_toitejuhe_h05vv_f_3g0_75_1_5m_must_neopreen | 0 | 1 | N/A | 1 |
 | Step-down converter | https://www.oomipood.ee/en/product/toitemoodul_dcdc_cvcc_stepdown_532v12730v_5a_led | 0 | 1 | N/A | 1 |
-| Continuous servo with servo arms |  | 0 | 2 | N/A | 2 |
+| Continuous servo with servo arms | from hardware list | 0 | 2 | N/A | 2 |
 | Plywood for the conveyor wall |  | 0 | 600x300mm | Built in workshop | 600x300mm |
-| Conveyor segments |  | 0 | TBA | 3D printing | TBA |
-| Vacuum pump | | 0 | 1 | N/A | 1 |
-| Solenoid valve | | 0 | 1 | N/A | 1 |
-| Vacuum filter | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
+| Conveyor segments | custom design | 0 | TBA | 3D printing | TBA |
+| Vacuum pump | from hardware list | 0 | 1 | N/A | 1 |
+| Solenoid valve | from hardware list | 0 | 1 | N/A | 1 |
+| Vacuum filter |  | 0 | 1 | N/A | 1
 | Suction Cup | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
 | Pneumatic tubing | https://hpcontrol.ee/przewod-waz-pneumatyczny-poliuretanowy-pu-4-2-5-mm-1mb-niebieski.html | 0 | 5 meters | N/A | 5 meters
 | Pneumatic connectors | | 0 | 1 | N/A | 1 |
-| MOSFET | | 0| 2 | N/A | 2 |
-| MOSFET driver | | 0 | 1 | N/A | 1 |
-| Jumper Wires | | 0 | N/A | N/A | N/A |
-| Diodes| | 0 | 4 | N/A | 4 |
-
-**CONVEYER & WIRES NEEDS TO BE ADDED**
+| MOSFET | from hardware list | 0| 2 | N/A | 2 |
+| MOSFET driver | from hardware list | 0 | 1 | N/A | 1 |
+| Jumper Wires | from hardware list | 0 | kit of different sizes | N/A | kit of different sizes |
+| Solid core breadboard wires | from hardware list | 0 | kit of different sizes | N/A | kit of different sizes |
+| Diodes | from lab | 0 | 4 | N/A | 4 |
+| Breadboard 400 point | from hardware list | 0 | 2 | N/A | 2 |
+| Breadboard 830 point | from hardware list | 0 | 1 | N/A | 1 |
+| Delta arm base, biceps, forearms, joints, end effector | custom design | smaller prototype parts | final design | 3D printing | final design parts |
+| Male-Female pinheaders | | 0 | ~30 | N/A | ~30 |
+| Prototype board | https://www.oomipood.ee/product/makettplaat_90150mm_eraldi | 0 | 2 | N/A | 2 |
+| Micro USB (Male) - USB A (Male) |  | 0 | 1 | N/A | 1 |
+| HDMI cable | | 0 | 1 | N/A | 1 |
 
 ## Visuals
 
@@ -48,15 +54,10 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 
 ## TO-DO list
 
-* You will need to add at least 3 sections to your project's README.md file:
-
 Component list
-
-Overview
 
 Updated sketch
 
-* Weekly update
 
 ### Common pitfalls
 
