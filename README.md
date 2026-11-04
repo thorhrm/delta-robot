@@ -28,8 +28,8 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | Continuous servo with servo arms | from hardware list | 0 | 2 | N/A | 2 |
 | Plywood for the conveyor wall |  | 0 | 600x300mm | Built in workshop | 600x300mm |
 | Conveyor segments |  | 0 | TBA | 3D printing | TBA |
-| Vacuum pump | | 0 | 1 | N/A | 1 |
-| Solenoid valve | | 0 | 1 | N/A | 1 |
+| Vacuum pump | from hardware list | 0 | 1 | N/A | 1 |
+| Solenoid valve | from hardware list | 0 | 1 | N/A | 1 |
 | Vacuum filter | https://fipa.com/en-EE/variant/71-000 | 0 | 1 | N/A | 1
 | Suction Cup | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
 | Pneumatic tubing | https://hpcontrol.ee/przewod-waz-pneumatyczny-poliuretanowy-pu-4-2-5-mm-1mb-niebieski.html | 0 | 5 meters | N/A | 5 meters
@@ -48,6 +48,18 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 | HDMI cable | | 0 | 1 | N/A | 1 |
 | Paperclips | | 0 | ~100 | N/A | ~100 |
 | X-aluminium profile | | 0 | 2.5m | N/A | 2.5m |
+
+## Schedule
+
+**W10** Project plan in git, prototyping
+
+**W11** Electronics scheme and material gathering, prototyping
+
+**W12** Connected eletronics and first code, 3d printed parts assembly
+
+**W13** Robot ready for movement and a code to control it, demo video ready
+
+**W14** Proof of concept (Demo video, Code, Challenges & solutions)
 
 ## Visuals
 
