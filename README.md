@@ -4,70 +4,76 @@
 
 ## Description
 
-The balls flow in from the left side, then a conveyor belts the balls up and moves them to a platform, where the balls scatter. Underneath the platform there is a camera. The platform will be transparent, so the camera can detect where the balls are. That info will be picked up by the delta arm. It then moves to that position and picks the balls up and transports them to the funnel on the right side, where the balls will continue with their fabulous journey.
+Our project is to design and build an automated ball-sorting system using a delta robot. Balls will enter the system through a predefined inlet pipe and land on a conveyor belt, which transports them to a designated tray within the delta robot's working area. The delta robot will pick up the balls individually using a vacuum suction cup attached to the arm of the delta robot and place them into a predefined outlet pipe.
+
+We plan to use a Raspberry Pi as the main computer, connected to a camera that monitors the tray and detects the positions of the balls using computer vision. The detected positions will be be converted from camera coordinates into the robot's coordinate system. The robot's movement will be controlled using inverse kinematics and three stepper motors. For gripping the balls, we plan to use a small 12 V vacuum pump connected to a silicone suction cup through a solenoid valve. This will allow the robot to pick up and release the balls when needed. The tube will run to the end effector in the center of delta robots arm so it does not get in the way of the movement. All cables that are needed at the top of the robot, will move there attached to the support leg. To make sure the stepper motors know their location after turning on, we will be using micro switches to home the motors.
+
+The project will involve designing, 3D-printing and assembling the mechanical structure of the delta robot and the conveyor belt, implementing the control software using Python, integrating the camera and vacuum system and testing the sorting process. The end goal would be to create a system that can autonomously detect, pick up and transfer balls from the conveyor belt to the outlet pipe.
+
+## Components list
+
+| Item | Link to the item | Quantity by students | Quantity by instructors | Production method | Total |
+| ---- | ---------------- | --------------: | --------------------: | -------: | :---: |
+| Stepper motor SM-42BYG011-25 | from hardware list | 0 | 3 | N/A | 3 |
+| A4988 stepper driver | from hardware list | 0 | 3 | N/A | 3 |
+| Electrolytic capacitor 100 µF | https://www.oomipood.ee/en/product/100_25pht_100uf_25v_105c_6_11mm | 0 | 3 | N/A | 3 |
+| Snap switch | https://www.lemona.ee/en/snap-switch-on-on-nonfixed-3pins-5a-250vac-spdt-20x17-5x6-4mm-soldered-connectors-with-lever-highly.html | 0 | 3 | N/A | 3 |
+| Logitech C170 webcam | from hardware list | 0 | 1 | N/A | 1 |
+| RaspberryPi 3B+ | from hardware list | 0 | 1 | N/A | 1 |
+| SD-card | from hardware list | 0 | 1 | N/A | 1 |
+| SD-card adapter | from hardware list | 0 | 1 | N/A | 1 |
+| 12V Power supply | https://www.oomipood.ee/en/product/lrs_150_12_toiteplokk_12vdc_12_5a_150w_ip20_mean_well | 0 | 1 | N/A | 1 |
+| Power cable | https://www.oomipood.ee/en/product/cegl11918bk_230vac_toitejuhe_h05vv_f_3g0_75_1_5m_must_neopreen | 0 | 1 | N/A | 1 |
+| Step-down converter | https://www.oomipood.ee/en/product/toitemoodul_dcdc_cvcc_stepdown_532v12730v_5a_led | 0 | 1 | N/A | 1 |
+| Continuous servo with servo arms | from hardware list | 0 | 2 | N/A | 2 |
+| Plywood for the conveyor wall |  | 0 | 600x300mm | Built in workshop | 600x300mm |
+| Conveyor segments |  | 0 | TBA | 3D printing | TBA |
+| Vacuum pump | from hardware list | 0 | 1 | N/A | 1 |
+| Solenoid valve | from hardware list | 0 | 1 | N/A | 1 |
+| Vacuum filter | https://fipa.com/en-EE/variant/71-000 | 0 | 1 | N/A | 1
+| Suction Cup | https://www.lemona.ee/industrial-robotics-smz-10-01-06-02998.html | 0 | 1 | N/A | 1
+| Pneumatic tubing | https://hpcontrol.ee/przewod-waz-pneumatyczny-poliuretanowy-pu-4-2-5-mm-1mb-niebieski.html | 0 | 5 meters | N/A | 5 meters
+| Pneumatic connectors | | 0 | 1 | N/A | 1 |
+| MOSFET | from hardware list | 0| 2 | N/A | 2 |
+| MOSFET driver | from hardware list | 0 | 1 | N/A | 1 |
+| Jumper Wires | from hardware list | 0 | kit of different sizes | N/A | kit of different sizes |
+| Solid core breadboard wires | from hardware list | 0 | kit of different sizes | N/A | kit of different sizes |
+| Diodes | from lab | 0 | 4 | N/A | 4 |
+| Breadboard 400 point | from hardware list | 0 | 2 | N/A | 2 |
+| Breadboard 830 point | from hardware list | 0 | 1 | N/A | 1 |
+| Delta arm base, biceps, forearms, joints, end effector | custom design | smaller prototype parts | final design | 3D printing | final design parts |
+| Male-Female pinheaders | | 0 | ~30 | N/A | ~30 |
+| Prototype board | https://www.oomipood.ee/product/makettplaat_90150mm_eraldi | 0 | 2 | N/A | 2 |
+| Micro USB (Male) - USB A (Male) |  | 0 | 1 | N/A | 1 |
+| HDMI cable | | 0 | 1 | N/A | 1 |
+| Paperclips | | 0 | ~100 | N/A | ~100 |
+| X-aluminium profile | | 0 | 2.5m | N/A | 2.5m |
+
+## Schedule
+
+**W10** Project plan in git, prototyping
+
+**W11** Electronics scheme and material gathering, prototyping
+
+**W12** Connected eletronics and first code, 3d printed parts assembly
+
+**W13** Robot ready for movement and a code to control it, demo video ready
+
+**W14** Proof of concept (Demo video, Code, Challenges & solutions)
 
 ## Visuals
 
-![Side view](./visuals/g22_project_sketch_side_v1.png)
-![Down view](./visuals/g22_project_sketch_down_v1.png)
+### Side view
 
-## TO-DO list
+![Side view](./visuals/g22_project_sketch_side_v2.png)
 
-### Discord message
+### Top view
 
-✅Everyone should have joined the Discord server by now
+![Top view](./visuals/g22_project_sketch_top_v2.png)
 
-✅Each student now has to make at least one post in the project channel
+### Angle view
 
-### Create repo and commit
-
-#### What you need to do after you meet your groupmates on Discord and get GitLab access from your instructor
-
-✅ Create one shared repository under your GitLab group.
-
-✅ Make sure you choose a presentable and distinguishable name for the project. This means that it cannot simply be "Course project" or the name we use in the proposed topics lists since multiple groups might be doing the same project.
-
-✅ There will only be one repository per project group.
-
-✅ Mark it as a private repository when creating it.
-
-✅ All students have to clone the repository to their computer, configure their git client with their full name and the e-mail address they use, and push a commit they made.
-
-✅ You will need to jointly create a file named README.md in the root directory of your repository (no sub-folder needed).
-
-✅ Add the name of your project and members list to this file. Top tip: each student can add their own name as their one compulsory commit!
-
-✅ Make sure to use Markdown language to write this file.
-
-### Project sketch
-
-✅ Make sure that all of the students in the group understand what your project is about. Ask your instructor when in doubt.
-
-✅ You will need to draw a sketch of your assigned project. It can either be on paper, done using sketching software or drawn on a whiteboard.
-
-✅ The sketch has to include the entry and exit points for the ball and rough measurements for the elements.
-
-✅ The flow of the balls has to be left (inlet) to right (outlet) on the sketch.
-
-✅ You will need to provide at least both the side and top view of your project.
-
-✅ It does not need to be a full-blown technical drawing - but it should have more detail than your sketch for the topic proposal.
-
-✅ Add the sketch to your repository using the name that matches the template g0x_project_sketch_v1 where g0x is your group number (e.g. g07_project_sketch_v1.png or g07_project_sketch_v1.jpg). You can add other file formats alongside the .png/.jpg, but please provide a .png/.jpg for easier viewing.
-
-✅ (**For the next deadline**) Start thinking about how you are going to divide the tasks and what you need for the project as you will need this information for the deadline a week later.
-
-### Common pitfalls
-
-- Late submission
-- Leave ample time for yourself to complete the tasks. We will not be there to help you if you leave it to the last minute.
-- Take time to find/install git - you might need a bit more time than you initially think to get everything set up.
-- Commits created via the web interface do not count towards the requirement of at least one commit from each student!
-- Each student is asked to make one commit from their local copy of the repository.
-- Name and e-mail configured incorrectly for the local git client.
-- Points are individual e.g. if you do not commit, then you get fewer points than the other students.
-- Commit is not visible on the main branch - this means that we do not count it for the deadline.
-- No measurements provided on the sketch.
+![Angle view](./visuals/g22_project_sketch_angle_v2.png)
 
 ## Project members
 <<<<<<< HEAD
