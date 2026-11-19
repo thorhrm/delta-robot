@@ -8,8 +8,8 @@ import time
 gospeed = 1000
 camera = None
 
-PLATE_WIDTH = 120
-PLATE_HEIGHT = 100
+PLATE_WIDTH = 600
+PLATE_HEIGHT = 600
 
 corners = []
 perspective_matrix = None
@@ -175,9 +175,9 @@ def main():
                         
                         corrected = cv2.perspectiveTransform(point, perspective_matrix)
                         
-                        robot_x, robot_y = corrected[0][0]
+                        top_x, top_y = corrected[0][0]
                         
-                        cv2.putText(img_fps, f"{robot_x:.1f}, {robot_y:.1f} mm", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1) 
+                        cv2.putText(img_fps, f"{top_x:.1f}, {top_y:.1f} mm", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1) 
                         
             cv2.imshow(WIN_NAME, img_fps)
             cv2.imshow("Thresholded", thresholded)
