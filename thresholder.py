@@ -13,7 +13,7 @@ def init_camera():
     Also, it sets the desired values for exposure and white balance.
     """
     global camera
-    camera = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+    camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
     
     camera.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)
     camera.set(cv2.CAP_PROP_AUTO_WB, 0)

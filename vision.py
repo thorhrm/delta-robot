@@ -8,17 +8,23 @@ import time
 gospeed = 1000
 camera = None
 
+PLATE_WIDTH = 120
+PLATE_HEIGHT = 100
+
+corners = []
+perspective_matrix = None
+
 integral = 0
 prev_error = 0
 previous_time = time.time()
 
-minCircularity = 79
-maxCircularity = 82
+minCircularity = 5
+maxCircularity = 100
 
 blobparams = cv2.SimpleBlobDetector_Params()
 
 blobparams.filterByArea = True
-blobparams.minArea = 150
+blobparams.minArea = 50
 blobparams.maxArea = 100000
 
 blobparams.filterByCircularity = True
@@ -29,25 +35,47 @@ blobparams.filterByConvexity = False
 
 blobparams.minDistBetweenBlobs = 50
 
+detector = cv2.SimpleBlobDetector_create(blobparams)
+
 def update_minCircularity(new):
     global minCircularity
     minCircularity = new / 100
     blobparams.minCircularity = minCircularity
+    detector = cv2.SimpleBlobDetector_create(blobparams)
 def update_maxCircularity(new):
     global maxCircularity
     maxCircularity = new / 100
     blobparams.maxCircularity = maxCircularity
-
-def init_camera():
+    detector = cv2.SimpleBlobDetector_create(blobparams)
+    
+def select_corner(event, x, y, flags, param):
+    global perspective_matrix
+    
+    if event == cv2.EVENT_LBUTTONDOWN and len(corners) < 4:
+        corners.append([x, y])
+        
+        print(f"Nurk {len(corners)}: ({x}, {y})")
+        
+        if len(corners) == 4:
+            src_points = np.float32(corners)
+            
+            dst_points = np.float32([[0,0], [PLATE_WIDTH, 0], [PLATE_WIDTH, PLATE_HEIGHT], [0, PLATE_HEIGHT]])
+            
+            perspective_matrix = cv2.getPerspectiveTransform(src_points, dst_points)
+            
+            print("Kalibreerimine valmis!")
+def init_camera(exposure, WB):
     global camera
 
-    camera = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+    camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
     camera.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)
     camera.set(cv2.CAP_PROP_AUTO_WB, 0)
     camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc("M", "J", "P", "G"))
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 360)
+    camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 320)
     camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    camera.set(cv2.CAP_PROP_EXPOSURE, exposure)
+    camera.set(cv2.CAP_PROP_WB_TEMPERATURE, WB)
 
 def get_values_from_file(file_path):
     """
@@ -89,9 +117,10 @@ def get_values_from_file(file_path):
 def main():
     prev_frame_time = time.time()
     new_frame_time = 0
-
     WIN_NAME = "Original"
     cv2.namedWindow(WIN_NAME)
+    
+    cv2.setMouseCallback(WIN_NAME, select_corner)
 
     cv2.createTrackbar("minCirc", WIN_NAME, int(minCircularity), 100, update_minCircularity)
     cv2.createTrackbar("maxCirc", WIN_NAME, int(maxCircularity), 100, update_maxCircularity)
@@ -100,7 +129,7 @@ def main():
     file_path = "threshold_values.txt"
 
     Hmin, Smin, Vmin, Hmax, Smax, Vmax, exposure, WB = get_values_from_file(file_path)
-
+    init_camera(exposure, WB)
 
     try:
         while True:
@@ -126,9 +155,7 @@ def main():
             thresholded = cv2.inRange(hsv_frame, lower_limits, upper_limits)
 
             img_reversed = cv2.bitwise_not(thresholded)
-            img_reversed = cv2.rectangle(img_reversed, (0, 0), (1280-1, 720-1), (255, 255, 255), 2)
-
-            detector = cv2.SimpleBlobDetector_create(blobparams)
+            img_reversed = cv2.rectangle(img_reversed, (0, 0), (640-1, 320-1), (255, 255, 255), 2)
         
             keypoints = detector.detect(img_reversed)
 
@@ -143,6 +170,15 @@ def main():
                     
                     cv2.putText(img_fps, f"{x_coord},{y_coord}", (x_coord - 50, y_coord - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 1)            
 
+                    if perspective_matrix is not None:
+                        point = np.array([x_coord, y_coord], dtype=np.float32).reshape(1,1,2)
+                        
+                        corrected = cv2.perspectiveTransform(point, perspective_matrix)
+                        
+                        robot_x, robot_y = corrected[0][0]
+                        
+                        cv2.putText(img_fps, f"{robot_x:.1f}, {robot_y:.1f} mm", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1) 
+                        
             cv2.imshow(WIN_NAME, img_fps)
             cv2.imshow("Thresholded", thresholded)
         
@@ -158,6 +194,5 @@ def main():
 
 
 if __name__ == "__main__":
-    init_camera()
     main()
 
