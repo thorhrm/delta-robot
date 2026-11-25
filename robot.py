@@ -32,13 +32,12 @@ def rotate_deg(deg, dir, step):
 def main():
     step = Pin(17, Pin.OUT)
     dir = Pin(16, Pin.OUT)
-    #rotate_deg(-90, dir, step)
+    #rotate_deg(-90, dir, step) # - should be up
     while True:
         rotate_deg(45, dir, step)
         #time.sleep(1)
         rotate_deg(-45, dir, step)
     
-    #rotate_deg(-90, dir, step) #- is up
 
 if __name__ == "__main__":
     main()
