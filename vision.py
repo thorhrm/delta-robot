@@ -37,17 +37,23 @@ blobparams.minDistBetweenBlobs = 50
 
 detector = cv2.SimpleBlobDetector_create(blobparams)
 
+
 def update_minCircularity(new):
     global minCircularity
     minCircularity = new / 100
     blobparams.minCircularity = minCircularity
     detector = cv2.SimpleBlobDetector_create(blobparams)
+
 def update_maxCircularity(new):
     global maxCircularity
     maxCircularity = new / 100
     blobparams.maxCircularity = maxCircularity
     detector = cv2.SimpleBlobDetector_create(blobparams)
-    
+
+"""
+Võimaldab valida kaamerapildilt neli plaadi nurka ning arvutab
+nende põhjal perspektiivimaatriksi pealtvaate koordinaatide leidmiseks.
+"""
 def select_corner(event, x, y, flags, param):
     global perspective_matrix
     
@@ -64,18 +70,7 @@ def select_corner(event, x, y, flags, param):
             perspective_matrix = cv2.getPerspectiveTransform(src_points, dst_points)
             
             print("Kalibreerimine valmis!")
-def init_camera(exposure, WB):
-    global camera
 
-    camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
-    camera.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)
-    camera.set(cv2.CAP_PROP_AUTO_WB, 0)
-    camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc("M", "J", "P", "G"))
-    camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 320)
-    camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-    camera.set(cv2.CAP_PROP_EXPOSURE, exposure)
-    camera.set(cv2.CAP_PROP_WB_TEMPERATURE, WB)
 
 def get_values_from_file(file_path):
     """
@@ -92,7 +87,7 @@ def get_values_from_file(file_path):
                 key, val = row.split(":")
                 key = key.strip().strip("'\"")
                 trackbar_values_dict[key] = int(val)
-
+        
         Hmin = trackbar_values_dict["Hminimum"]
         Smin = trackbar_values_dict["Sminimum"]
         Vmin = trackbar_values_dict["Vminimum"]
@@ -114,9 +109,27 @@ def get_values_from_file(file_path):
     
     return Hmin, Smin, Vmin, Hmax, Smax, Vmax, exposure, WB
 
-def main():
+
+def init_camera(exposure, WB):
+    global camera
+
+    camera = cv2.VideoCapture(0, cv2.CAP_V4L2)
+    camera.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)
+    camera.set(cv2.CAP_PROP_AUTO_WB, 0)
+    camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc("M", "J", "P", "G"))
+    camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+    camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 320)
+    camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    camera.set(cv2.CAP_PROP_EXPOSURE, exposure)
+    camera.set(cv2.CAP_PROP_WB_TEMPERATURE, WB)
+
+    return camera
+
+""" Paneb kaamerale parameetrid paika ja kaamera tööle"""
+def init_vision():
     prev_frame_time = time.time()
     new_frame_time = 0
+
     WIN_NAME = "Original"
     cv2.namedWindow(WIN_NAME)
     
@@ -131,68 +144,86 @@ def main():
     Hmin, Smin, Vmin, Hmax, Smax, Vmax, exposure, WB = get_values_from_file(file_path)
     init_camera(exposure, WB)
 
-    try:
-        while True:
-            
-            # start frame displaying time
-            new_frame_time = time.time()
-            new_frame_time_display = time.time()
-            fps = 1/(new_frame_time - prev_frame_time)
-            prev_frame_time = new_frame_time
-            fps = int(fps)
-            # make it into str to be able to display it as text
-            fps = str(fps)
-        
-            ret, frame = camera.read()
-            # convert BGR to HSV
-            hsv_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    return camera, WIN_NAME, prev_frame_time
 
-            # Colour detection limits
-            lower_limits = np.array([Hmin, Smin, Vmin])
-            upper_limits = np.array([Hmax, Smax, Vmax])
+""" Vajadusel saab fps'i arvutama panna"""
 
-            # Our operations on the frame come here
-            thresholded = cv2.inRange(hsv_frame, lower_limits, upper_limits)
+def get_fps(prev_frame_time):
+    # start frame displaying time
+    new_frame_time = time.time()
+    new_frame_time_display = time.time()
+    fps = 1/(new_frame_time - prev_frame_time)
+    prev_frame_time = new_frame_time
+    fps = int(fps)
+    # make it into str to be able to display it as text
+    fps = str(fps)
 
-            img_reversed = cv2.bitwise_not(thresholded)
-            img_reversed = cv2.rectangle(img_reversed, (0, 0), (640-1, 320-1), (255, 255, 255), 2)
-        
-            keypoints = detector.detect(img_reversed)
+    return fps, prev_frame_time
 
-            img_fps = cv2.putText(deepcopy(frame), fps, (5, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
-            img_fps = cv2.drawKeypoints(img_fps, keypoints, None, (0,255,0), cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
-            
-            if keypoints:
-                for kp in keypoints:
-                    # put each coordinates seperately on img
-                    x_coord = int(kp.pt[0])
-                    y_coord = int(kp.pt[1])
-                    
-                    cv2.putText(img_fps, f"{x_coord},{y_coord}", (x_coord - 50, y_coord - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 1)            
+""" Lävendab pildi ära"""
+def get_thresholded_image(camera):
+    ret, frame = camera.read()
+    # convert BGR to HSV
+    hsv_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
-                    if perspective_matrix is not None:
-                        point = np.array([x_coord, y_coord], dtype=np.float32).reshape(1,1,2)
-                        
-                        corrected = cv2.perspectiveTransform(point, perspective_matrix)
-                        
-                        top_x, top_y = corrected[0][0]
-                        
-                        cv2.putText(img_fps, f"{top_x:.1f}, {top_y:.1f} mm", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1) 
-                        
-            cv2.imshow(WIN_NAME, img_fps)
-            cv2.imshow("Thresholded", thresholded)
-        
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
+    # Colour detection limits
+    lower_limits = np.array([Hmin, Smin, Vmin])
+    upper_limits = np.array([Hmax, Smax, Vmax])
 
-    except KeyboardInterrupt:
-        print("KeyboardInterrupt: closing program.")
+    # Our operations on the frame come here
+    thresholded = cv2.inRange(hsv_frame, lower_limits, upper_limits)
 
-    finally:
-        camera.release()
-        cv2.destroyAllWindows()
+    img_reversed = cv2.bitwise_not(thresholded)
+    img_reversed = cv2.rectangle(img_reversed, (0, 0), (640-1, 320-1), (255, 255, 255), 2)
+
+    return frame, thresholded, img_reversed
+
+""" Annab palli koordinaadid ülevalt alla vaates"""
+def get_ball_coordinates(img_reversed):
+    keypoints = detector.detect(img_reversed)
+    coordinates = []
+
+    if keypoints:
+        for kp in keypoints:
+            x_coord = int(kp.pt[0])
+            y_coord = int(kp.pt[1])
+
+            if perspective_matrix is not None:
+                point = np.array([x_coord, y_coord], dtype=np.float32).reshape(1,1,2)
+
+                corrected = cv2.perspectiveTransform(point, perspective_matrix)
+
+                top_x, top_y = corrected[0][0]
+                coordinates.append((top_x, top_y))
+            else:
+                coordinates.append((x_coord, y_coord))
+
+    return coordinates, keypoints
 
 
-if __name__ == "__main__":
-    main()
+def show_images(frame, thresholded, keypoints, coordinates, fps, WIN_NAME):
+    img = cv2.putText(deepcopy(frame), fps, (5, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+    img = cv2.drawKeypoints(img, keypoints, None, (0,255,0), cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
 
+    if keypoints:
+        for i, kp in enumerate(keypoints):
+            # put each coordinates seperately on img
+            x_coord = int(kp.pt[0])
+            y_coord = int(kp.pt[1])
+
+            cv2.putText(fps, f"{x_coord},{y_coord}", (x_coord - 50, y_coord - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 1)
+
+            if perspective_matrix is not None:
+                top_x, top_y = coordinates[i]
+
+                cv2.putText(fps, f"{top_x:.1f}, {top_y:.1f} mm", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1)
+
+    cv2.imshow(WIN_NAME, fps)
+    cv2.imshow("Thresholded", thresholded)
+
+    return cv2.waitKey(1) & 0xFF == ord("q")
+
+
+def close_vision(camera):
+    camera.release()
+    cv2.destroyAllWindows()
