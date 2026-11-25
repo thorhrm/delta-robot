@@ -45,6 +45,6 @@ def main():
             gripper.turn_off_pump()
 
             #Turn on conveyer
-            converyor.servo_on
+            converyor.servo_on()
 
 main()
