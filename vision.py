@@ -200,7 +200,7 @@ def get_ball_coordinates(img_reversed):
 
     return coordinates, keypoints
 
-
+""" manab pildid ekraanile koos palli asukohaga pealtvaates(kui on plaadi nurgad valitud) ja nurga all vaates"""
 def show_images(frame, thresholded, keypoints, coordinates, fps, WIN_NAME):
     img = cv2.putText(deepcopy(frame), fps, (5, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
     img = cv2.drawKeypoints(img, keypoints, None, (0,255,0), cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
@@ -211,14 +211,14 @@ def show_images(frame, thresholded, keypoints, coordinates, fps, WIN_NAME):
             x_coord = int(kp.pt[0])
             y_coord = int(kp.pt[1])
 
-            cv2.putText(fps, f"{x_coord},{y_coord}", (x_coord - 50, y_coord - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 1)
+            cv2.putText(img, f"{x_coord},{y_coord}", (x_coord - 50, y_coord - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 1)
 
             if perspective_matrix is not None:
                 top_x, top_y = coordinates[i]
 
-                cv2.putText(fps, f"{top_x:.1f}, {top_y:.1f} mm", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1)
+                cv2.putText(img, f"{top_x:.1f}, {top_y:.1f}", (int(x_coord) - 50, int(y_coord) + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255),1)
 
-    cv2.imshow(WIN_NAME, fps)
+    cv2.imshow(WIN_NAME, img)
     cv2.imshow("Thresholded", thresholded)
 
     return cv2.waitKey(1) & 0xFF == ord("q")
