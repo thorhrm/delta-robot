@@ -42,7 +42,12 @@ stepsPerDegree = fullStepsPerRevolution * microstepping * gearRatio / 360
 
 #DIMENSIONS
 #Robot dimensions (mm)
-baseSide: float = 278.56
+baseSide: float = 355
 endEffectorSide: float = 81.6
 bicepLen: float = 80
-forearmLen: float = 259.5
+forearmLen: float = 260
+""" 
+upperEffectorSide: float = 457.3
+endEffectorSide: float = 115.0
+upperArmLength: float = 112.0
+lowerArmLength: float = 232.0 """
