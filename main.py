@@ -8,7 +8,6 @@ import kinematics
 import time
 
 def main():
-    camera = vision.init_camera()
     
     #Calibrate
 
@@ -16,20 +15,15 @@ def main():
     #conveyor.on()
 
     while True:
-        #Read the camera frame and threshold
-        frame, thresholded, img_reversed = vision.get_thresholded_image(camera)
-
         #Detect ball
-        coordinates, keypoints = vision.get_ball_coordinates(img_reversed)
 
-        if coordinates:
+        #If there is a ball
 
             #Turn off conveyer
             print("conveyor off")
             #conveyor.off()
             
             #Get coordinates of ball
-            ball_x, ball_y = coordinates[0]
 
             #Calculate angles of each stepper
             

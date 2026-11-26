@@ -76,16 +76,8 @@ The project will involve designing, 3D-printing and assembling the mechanical st
 ![Angle view](./visuals/g22_project_sketch_angle_v2.png)
 
 ## Project members
-<<<<<<< HEAD
-<<<<<<< HEAD
-* Marko Pohlak
-* Aston Parol
-* Markus Leppoja
-* Thor Härm
-=======
 
 * Marko Pohlak
 * Aston Parol
 * Markus Leppoja
 * Thor Härm
->>>>>>> master
