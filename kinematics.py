@@ -14,7 +14,7 @@ TAN60  = SQRT3
 COS120 = -0.5
 SIN120 = SQRT3 / 2.0
 
-BASE_INRADIUS = config.upperEffectorSide/2.0 * TAN30
+BASE_INRADIUS = config.baseSide/2.0 * TAN30
 EFFECTOR_INRADIUS = config.endEffectorSide/2.0 *TAN30
 
 
@@ -23,10 +23,10 @@ def calc_one_arm(x, y, z):
     shoulder_y = -BASE_INRADIUS
     wrist_y = y - EFFECTOR_INRADIUS
 
-    line_offset = (x**2 + wrist_y**2 + z**2 + config.upperArmLength**2 - config.lowerArmLength**2 - shoulder_y**2) / (2.0 * z)
+    line_offset = (x**2 + wrist_y**2 + z**2 + config.bicepLen**2 - config.forearmLen**2 - shoulder_y**2) / (2.0 * z)
     line_slope = (shoulder_y - wrist_y) / z
 
-    discriminant = config.upperArmLength**2 * (1.0 + line_slope**2) - (line_offset + line_slope * shoulder_y)**2
+    discriminant = config.bicepLen**2 * (1.0 + line_slope**2) - (line_offset + line_slope * shoulder_y)**2
 
     if discriminant < 0:
         return None

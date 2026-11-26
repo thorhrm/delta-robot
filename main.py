@@ -1,52 +1,71 @@
-import gripper
-import conveyor
+#import gripper
+#import conveyor
 import state
 import steppers
 import kinematics
+import time
 
 def main():
     
     #Calibrate
 
     #Turn on conveyer
-    conveyor.on()
+    #conveyor.on()
 
     while True:
         #Detect ball
 
         #If there is a ball
+        ball = True #placeholder
+
+        if ball:
 
             #Turn off conveyer
-            conveyor.off()
+            print("conveyor off")
+            #conveyor.off()
+            
             #Get coordinates of ball
 
             #Calculate angles of each stepper
+            
+            #placeholders
+            ball_x = 0
+            ball_y = 0
+            ball_z = -300
+            
             angle1, angle2, angle3 = kinematics.inverse_kinematics(ball_x, ball_y, ball_z)
             steps1, steps2, steps3 = steppers.angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
             
+            #Turn on air pump
+            #gripper.turn_on_pump()
 
             #Move stepper motors
             steppers.move_steppers([steps1, steps2, steps3])
             state.update_angles_state([angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2]])
 
-
-            #Turn on air pump
-            gripper.turn_on_pump()
-
             #Pick up the ball
-
+            
+            time.sleep(1)
+            
+            #placeholders
+            outlet_x = 0
+            outlet_y = 0
+            outlet_z = -259
+            
             #Go to outlet coordinates
             angle1, angle2, angle3 = kinematics.inverse_kinematics(outlet_x, outlet_y, outlet_z)
             steps1, steps2, steps3 = steppers.angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
             steppers.move_steppers([steps1, steps2, steps3])
             state.update_angles_state([angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2]])
 
+            time.sleep(5)
 
             #Turn off the air pump
-            gripper.turn_off_pump()
+            #gripper.turn_off_pump()
 
             #Turn on conveyer
-            conveyor.on()
+            print("conveyor on")
+            #conveyor.on()
 
 if __name__ == "__main__":
     main()
