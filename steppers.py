@@ -9,9 +9,9 @@ def move_steppers(steps):
 
     for i in range(len(steps)):
         if steps[i] >= 0:
-            config.steppers[i+1]["dir"].value(0) # up
+            config.steppers[i+1]["dir"].value(1) # up
         else:
-            config.steppers[i+1]["dir"].value(1) # down
+            config.steppers[i+1]["dir"].value(0) # down
 
 
     steps = [abs(s) for s in steps]
