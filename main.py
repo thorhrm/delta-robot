@@ -1,5 +1,5 @@
-#import gripper
-#import conveyor
+import gripper
+import conveyor
 import state
 import steppers
 #import vision
@@ -8,24 +8,30 @@ import kinematics
 import time
 
 def main():
+    camera = vision.init_camera()
     
     #Calibrate
 
     #Turn on conveyer
-    #conveyor.on()
+    conveyor.servo_on()
 
     while True:
-        #Detect ball
+        #Read the camera frame and threshold
+        frame, thresholded, img_reversed = vision.get_thresholded_image(camera)
 
-        #If there is a ball
+        #Detect ball
+        coordinates, keypoints = vision.get_ball_coordinates(img_reversed)
+
+        if coordinates:
 
             #Turn off conveyer
-            print("conveyor off")
-            #conveyor.off()
-            
+            conveyor.servo_off()
             #Get coordinates of ball
+            ball_x, ball_y = coordinates[0]
 
             #Calculate angles of each stepper
+            angle1, angle2, angle3 = inverse_kinematics(ball_x, ball_y, ball_z)
+            steps1, steps2, steps3 = angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
             
             #placeholders
             ball_x = 50
@@ -58,11 +64,10 @@ def main():
             state.update_angles_state([angle1, angle2, angle3])
 
             #Turn off the air pump
-            #gripper.turn_off_pump()
+            gripper.turn_off_pump()
 
             #Turn on conveyer
-            print("conveyor on")
-            #conveyor.on()
+            converyor.servo_on()
 
 if __name__ == "__main__":
     main()

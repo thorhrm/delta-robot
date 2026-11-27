@@ -4,17 +4,16 @@ from machine import Pin, PWM
 #PINOUTS
 
 #Airpump
-airPump = Pin(10, Pin.OUT)
+airPump = Pin(10, Pin.Out)
 
 #Non-continuous servo of conveyer
-
-#conveyorServo = PWM(Pin(xx))
-#conveyorServo.freq(50)
+conveyorServo = PWM(Pin(xx))
+conveyorServo.freq(50)
 
 
 #Stepper motors
 
-steppers = {
+steppers: {
 1 : {
     "step": Pin(16, Pin.OUT), #Sends pulses to move the motor
     "dir": Pin(17, Pin.OUT), #Determines the rotation direction 1 if positive direction 0 if negative
@@ -33,7 +32,7 @@ steppers = {
 }
 
 #Stepper params
-microstepping = 1
+microstepping = 4
 gearRatio = 1
 fullStepsPerRevolution = 200
 stepsPerDegree = fullStepsPerRevolution * microstepping * gearRatio / 360
