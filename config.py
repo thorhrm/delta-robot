@@ -10,14 +10,13 @@ airPump = Pin(10, Pin.Out)
 conveyorServo = PWM(Pin(xx))
 conveyorServo.freq(50)
 
-
 #Stepper motors
 
-steppers: {
+steppers = {
 1 : {
     "step": Pin(16, Pin.OUT), #Sends pulses to move the motor
-    "dir": Pin(17, Pin.OUT), #Determines the rotation direction 1 if positive direction 0 if negative
-    "enable": Pin(22, Pin.OUT) # Enables/disables the motor driver - 25 is pico LED pin since we dont use enable actually
+    "dir": Pin(17, Pin.OUT), #Determines the rotation direction
+    "enable": Pin(22, Pin.OUT) # Enables/disables the motor driver
 },
 2 : {
     "step": Pin(18, Pin.OUT), 
@@ -36,8 +35,6 @@ microstepping = 4
 gearRatio = 1
 fullStepsPerRevolution = 200
 stepsPerDegree = fullStepsPerRevolution * microstepping * gearRatio / 360
-
-
 
 #DIMENSIONS
 #Robot dimensions (mm)
