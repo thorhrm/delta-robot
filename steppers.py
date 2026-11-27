@@ -25,7 +25,7 @@ def move_steppers(steps):
             errors[i] += steps[i]
 
             if errors[i] >= max_steps:
-                config.steppers[i+1]["step"].value(1)
+                config.steppers[i+1]["step"].value(0)
                 errors[i] -= max_steps
             
             time.sleep_us(3000)
