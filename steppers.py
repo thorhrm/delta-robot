@@ -28,11 +28,18 @@ def move_steppers(steps):
                 config.steppers[i+1]["step"].value(0)
                 errors[i] -= max_steps
             
-            time.sleep_us(4000)
+            time.sleep_us(3000)
             config.steppers[i+1]["step"].value(1)
-            time.sleep_us(4000)
+            time.sleep_us(3000)
+            
+def disable():
+    for stepper in config.steppers:
+        config.steppers[stepper]["enable"].value(1)
+
+def enable():
+    for stepper in config.steppers:
+        config.steppers[stepper]["enable"].value(0)
 
 
 if __name__ == "__main__":
     move_steppers(angles_to_steps(0, -60, -60))
-

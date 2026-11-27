@@ -18,17 +18,17 @@ steppers = {
 1 : {
     "step": Pin(16, Pin.OUT), #Sends pulses to move the motor
     "dir": Pin(17, Pin.OUT), #Determines the rotation direction 1 if positive direction 0 if negative
-    "enable": Pin(25, Pin.OUT) # Enables/disables the motor driver - 25 is pico LED pin since we dont use enable actually
+    "enable": Pin(22, Pin.OUT) # Enables/disables the motor driver - 25 is pico LED pin since we dont use enable actually
 },
 2 : {
     "step": Pin(18, Pin.OUT), 
     "dir": Pin(19, Pin.OUT),
-    "enable": Pin(25, Pin.OUT)
+    "enable": Pin(22, Pin.OUT)
 },
 3 : {
     "step": Pin(20, Pin.OUT), 
     "dir": Pin(21, Pin.OUT),
-    "enable": Pin(25, Pin.OUT)
+    "enable": Pin(22, Pin.OUT)
 }
 }
 
