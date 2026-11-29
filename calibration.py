@@ -1,7 +1,4 @@
-import steppers
-import state
 import time
-import config
 import cv2
 import numpy as np
 import vision_config
@@ -11,7 +8,9 @@ perspective_matrix = None
 
 
 def calibrate_steppers():
-    """Let the steppers fall to the bottom and reset the location"""
+    import steppers
+    import state
+
     steppers.disable()
     time.sleep(0.1)
     state.update_angles_state([90.0, 90.0, 90.0])

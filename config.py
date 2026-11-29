@@ -1,14 +1,13 @@
 #Robot dimensions, camera presets, GPIO pins, motor speeds etc.
-from machine import Pin, PWM
+from machine import Pin
 
 #PINOUTS
 
 #Airpump
-airPump = Pin(10, Pin.Out)
+airPump = Pin(10, Pin.OUT)
 
 #Non-continuous servo of conveyer
-conveyorServo = PWM(Pin(xx))
-conveyorServo.freq(50)
+conveyorServo = Pin(11, Pin.OUT)
 
 #Stepper motors
 
@@ -31,7 +30,7 @@ steppers = {
 }
 
 #Stepper params
-microstepping = 4
+microstepping = 1
 gearRatio = 1
 fullStepsPerRevolution = 200
 stepsPerDegree = fullStepsPerRevolution * microstepping * gearRatio / 360
