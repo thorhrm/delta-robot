@@ -34,7 +34,7 @@ def main():
 
             #Move stepper motors
             move_steppers([steps1, steps2, steps3])
-            update_angles_state([angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2]])
+            update_angles_state([angle1, angle2, angle3])
 
 
             #Turn on air pump
@@ -46,7 +46,7 @@ def main():
             angle1, angle2, angle3 = inverse_kinematics(outlet_x, outlet_y, outlet_z)
             steps1, steps2, steps3 = angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
             move_steppers([steps1, steps2, steps3])
-            update_angles_state([angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2]])
+            update_angles_state([angle1, angle2, angle3])
 
 
             #Turn off the air pump
