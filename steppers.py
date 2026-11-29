@@ -9,9 +9,9 @@ def move_steppers(steps):
 
     for i in range(steps):
         if steps[i] >= 0:
-            config.steppers[i+1]["dir"].value(1) #Positive
+            config.steppers[i+1]["dir"].value(1) # up
         else:
-            config.steppers[i+1]["dir"].value(0) #Negative
+            config.steppers[i+1]["dir"].value(0) # down
 
 
     steps = [abs(s) for s in steps]
@@ -25,9 +25,21 @@ def move_steppers(steps):
             errors[i] += steps[i]
 
             if errors[i] >= max_steps:
-                config.steppers[i+1]["step"].value(1)
+                config.steppers[i+1]["step"].value(0)
                 errors[i] -= max_steps
             
-            time.sleep_us(10)
-            config.steppers[i+1]["step"].value(0)
-            time.sleep_us(100)
+            time.sleep_us(3000)
+            config.steppers[i+1]["step"].value(1)
+            time.sleep_us(3000)
+            
+def disable():
+    for stepper in config.steppers:
+        config.steppers[stepper]["enable"].value(1)
+
+def enable():
+    for stepper in config.steppers:
+        config.steppers[stepper]["enable"].value(0)
+
+
+if __name__ == "__main__":
+    move_steppers(angles_to_steps(0, -60, -60))

@@ -2,8 +2,10 @@ import gripper
 import conveyor
 import state
 import steppers
-import vision
-import calibration
+#import vision
+#import calibration
+import kinematics
+import time
 
 def main():
     camera = vision.init_camera()
@@ -31,23 +33,35 @@ def main():
             angle1, angle2, angle3 = inverse_kinematics(ball_x, ball_y, ball_z)
             steps1, steps2, steps3 = angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
             
+            #placeholders
+            ball_x = 50
+            ball_y = 0
+            ball_z = -300
+            
+            angle1, angle2, angle3 = kinematics.inverse_kinematics(ball_x, ball_y, ball_z)
+            print(f'Move to: {angle1}, {angle2}, {angle3}')
+            
+            steps1, steps2, steps3 = steppers.angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
+            
+            #Turn on air pump
+            #gripper.turn_on_pump()
 
             #Move stepper motors
-            move_steppers([steps1, steps2, steps3])
-            update_angles_state([angle1, angle2, angle3])
-
-
-            #Turn on air pump
-            gripper.turn_on_pump()
-
+            steppers.move_steppers([steps1, steps2, steps3])
+            state.update_angles_state([angle1, angle2, angle3])
+            print(state.currentAngles[0],state.currentAngles[1],state.currentAngles[2])
             #Pick up the ball
-
+            
+            #placeholders
+            outlet_x = -50
+            outlet_y = 0
+            outlet_z = -300
+            
             #Go to outlet coordinates
-            angle1, angle2, angle3 = inverse_kinematics(outlet_x, outlet_y, outlet_z)
-            steps1, steps2, steps3 = angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
-            move_steppers([steps1, steps2, steps3])
-            update_angles_state([angle1, angle2, angle3])
-
+            angle1, angle2, angle3 = kinematics.inverse_kinematics(outlet_x, outlet_y, outlet_z)
+            steps1, steps2, steps3 = steppers.angles_to_steps(angle1 - state.currentAngles[0], angle2 - state.currentAngles[1], angle3 - state.currentAngles[2])
+            steppers.move_steppers([steps1, steps2, steps3])
+            state.update_angles_state([angle1, angle2, angle3])
 
             #Turn off the air pump
             gripper.turn_off_pump()
@@ -55,4 +69,5 @@ def main():
             #Turn on conveyer
             converyor.servo_on()
 
-main()
+if __name__ == "__main__":
+    main()
