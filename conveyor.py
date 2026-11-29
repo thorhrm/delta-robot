@@ -1,7 +1,7 @@
-from config import conveyorServo
+import config
 
 def servo_on():
-    conveyorServo.duty_ns(1600000) #forward, 1400000 if needs the other way
+    config.conveyorServo.high()
 
 def servo_off():
-    conveyorServo.duty_u16(0)
+    config.conveyorServo.low()
