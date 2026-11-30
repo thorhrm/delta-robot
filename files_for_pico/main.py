@@ -24,6 +24,20 @@ def main():
     conveyor.servo_off()
     gripper.turn_on_pump()
 
+    #Initial rise
+    init_angles = kinematics.inverse_kinematics(
+                0, 0, -150
+            )
+    init_steps = steppers.angles_to_steps(
+            init_angles[0] - state.currentAngles[0],
+            init_angles[1] - state.currentAngles[1],
+            init_angles[2] - state.currentAngles[2]
+        )
+    
+    steppers.move_steppers([init_steps[0], init_steps[1], init_steps[2]])
+    state.update_angles_state([init_angles[0], init_angles[1], init_angles[2]])
+    
+
     try:
         while True:
             # Pi 4 sends a line such as "125,280\n" over USB.
@@ -40,9 +54,11 @@ def main():
             ball_angles = kinematics.inverse_kinematics(
                 ball_x, ball_y, BALL_Z
             )
+
             outlet_angles = kinematics.inverse_kinematics(
                 OUTLET_X, OUTLET_Y, OUTLET_Z
             )
+
 
             # Refuse an impossible target before moving any motors.
             if ball_angles is None or outlet_angles is None:

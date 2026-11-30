@@ -35,7 +35,12 @@ def calc_one_arm(x, y, z):
 
     elbow_z = line_offset + line_slope * elbow_y
 
-    return degrees(atan2(-elbow_z, shoulder_y - elbow_y))
+    angle = degrees(atan2(-elbow_z, shoulder_y - elbow_y))
+
+    if angle > 100:
+        return None
+
+    return angle
 
 def inverse_kinematics(x, y, z):
     """(x,y,z) -> (angle1, angle2, angle3), in degrees, returns None if unreachable"""
