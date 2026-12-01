@@ -4,25 +4,25 @@ from machine import Pin, PWM
 #PINOUTS
 
 #Airpump
-airPump = Pin(10, Pin.OUT)
+airPump = Pin(11, Pin.OUT)
 
 #Non-continuous servo of conveyer
-conveyorServo = Pin(11, Pin.OUT)
+conveyorServo = Pin(10, Pin.OUT)
 
 #Stepper motors
 
 steppers = {
-2 : {
+1 : {
     "step": Pin(16, Pin.OUT), #Sends pulses to move the motor
     "dir": Pin(17, Pin.OUT), #Determines the rotation direction
     "enable": Pin(22, Pin.OUT) # Enables/disables the motor driver
 },
-1 : {
+3 : {
     "step": Pin(18, Pin.OUT), 
     "dir": Pin(19, Pin.OUT),
     "enable": Pin(22, Pin.OUT)
 },
-3 : {
+2 : {
     "step": Pin(20, Pin.OUT), 
     "dir": Pin(21, Pin.OUT),
     "enable": Pin(22, Pin.OUT)
@@ -37,7 +37,7 @@ stepsPerDegree = fullStepsPerRevolution * microstepping * gearRatio / 360
 
 #DIMENSIONS
 #Robot dimensions (mm)
-baseSide: float = 278.56
+baseSide: float =  340
 endEffectorSide: float = 81.6
 bicepLen: float = 80
 forearmLen: float = 259.5

@@ -62,10 +62,10 @@ def init_camera():
     camera.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1)
     camera.set(cv2.CAP_PROP_AUTO_WB, 0)
 
-    camera.set(
-        cv2.CAP_PROP_FOURCC,
-        cv2.VideoWriter_fourcc("M", "J", "P", "G")
-    )
+#     camera.set(
+#         cv2.CAP_PROP_FOURCC,
+#         cv2.VideoWriter_fourcc("M", "J", "P", "G")
+#     )
 
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, vision_config.FRAME_WIDTH)
     camera.set(cv2.CAP_PROP_FRAME_HEIGHT, vision_config.FRAME_HEIGHT)

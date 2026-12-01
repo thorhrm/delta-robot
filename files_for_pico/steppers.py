@@ -2,6 +2,7 @@ import config
 import time
 
 def angles_to_steps(angle1, angle2, angle3):
+    print(angle1, angle2, angle3)
     return [round(angle1*config.stepsPerDegree), round(angle2*config.stepsPerDegree), round(angle3*config.stepsPerDegree)]
 
 def move_steppers(steps):
@@ -9,9 +10,9 @@ def move_steppers(steps):
 
     for i in range(len(steps)):
         if steps[i] >= 0:
-            config.steppers[i+1]["dir"].value(1) # up
+            config.steppers[i+1]["dir"].value(0) # up
         else:
-            config.steppers[i+1]["dir"].value(0) # down
+            config.steppers[i+1]["dir"].value(1) # down
 
 
     steps = [abs(s) for s in steps]

@@ -37,9 +37,6 @@ def calc_one_arm(x, y, z):
 
     angle = degrees(atan2(-elbow_z, shoulder_y - elbow_y))
 
-    if angle > 100:
-        return None
-
     return angle
 
 def inverse_kinematics(x, y, z):
@@ -47,9 +44,14 @@ def inverse_kinematics(x, y, z):
     angle1 = calc_one_arm(x, y, z)
     angle2 = calc_one_arm(x*COS120 + y*SIN120, y*COS120 - x*SIN120, z)
     angle3 = calc_one_arm(x*COS120 - y*SIN120, y*COS120 + x*SIN120, z)
-
+    
+    
     if None in (angle1, angle2, angle3):
         return None 
-
+    
+    print(angle1, angle2, angle3)
     return angle1, angle2, angle3
+
+
+
 

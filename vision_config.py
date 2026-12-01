@@ -1,8 +1,8 @@
 import os
 
 # Plate dimensions
-PLATE_WIDTH = 100
-PLATE_HEIGHT = 100
+PLATE_WIDTH = 60
+PLATE_HEIGHT = 79
 
 # Camera settings
 CAMERA_INDEX = 0
@@ -23,10 +23,10 @@ Smax = 255
 Vmax = 255
 
 # Blob detector parameters
-minCircularity = 5
+minCircularity = 30
 maxCircularity = 100
 
-minArea = 50
+minArea = 150
 maxArea = 100000
 minDistBetweenBlobs = 50
 

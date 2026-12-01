@@ -18,7 +18,6 @@ def calibrate_steppers():
 
 def select_corner(event, x, y, flags, param):
     """
-
     Allows to choose 4 corners form the camera frame
     calculates the perspective matrix
     """
@@ -62,6 +61,6 @@ def transform_point(x, y):
 
         top_x, top_y = corrected[0][0]
 
-        return int(round(top_x)), int(round(top_y))
+        return round(float(top_x), 2), round(float(top_y), 2)
 
     return x, y
