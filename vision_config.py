@@ -1,8 +1,8 @@
 import os
 
 # Plate dimensions
-PLATE_WIDTH = 600
-PLATE_HEIGHT = 600
+PLATE_WIDTH = 100
+PLATE_HEIGHT = 100
 
 # Camera settings
 CAMERA_INDEX = 0

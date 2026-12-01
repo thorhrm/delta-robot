@@ -1,5 +1,5 @@
 #Robot dimensions, camera presets, GPIO pins, motor speeds etc.
-from machine import Pin, PWM
+from machine import Pin
 
 #PINOUTS
 
