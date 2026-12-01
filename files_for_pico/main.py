@@ -84,7 +84,7 @@ def main():
             steppers.move_steppers([steps1, steps2, steps3])
             state.update_angles_state([angle1, angle2, angle3])
             
-            gripper.turn_off_pump()
+            gripper.turn_on_pump()
             time.sleep_ms(PICKUP_WAIT_MS)
             
             init_angles = kinematics.inverse_kinematics(0, 0, -200)
@@ -98,7 +98,6 @@ def main():
             steppers.move_steppers([init_steps[0], init_steps[1], init_steps[2]])
             state.update_angles_state([init_angles[0], init_angles[1], init_angles[2]])
             
-
 
             # Move the ball to the outlet.
             angle1, angle2, angle3 = outlet_angles
@@ -126,8 +125,6 @@ def main():
      
             steppers.move_steppers([init_steps[0], init_steps[1], init_steps[2]])
             state.update_angles_state([init_angles[0], init_angles[1], init_angles[2]])
-            
-            
             
             conveyor.servo_on()
 
