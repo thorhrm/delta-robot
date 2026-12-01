@@ -7,15 +7,6 @@ corners = []
 perspective_matrix = None
 
 
-def calibrate_steppers():
-    import steppers
-    import state
-
-    steppers.disable()
-    time.sleep(0.1)
-    state.update_angles_state([90.0, 90.0, 90.0])
-    steppers.enable()
-
 def select_corner(event, x, y, flags, param):
     """
     Allows to choose 4 corners form the camera frame

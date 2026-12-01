@@ -42,7 +42,4 @@ def enable():
         config.steppers[stepper]["enable"].value(0)
 
 
-if __name__ == "__main__":
-    move_steppers(angles_to_steps(0, -60, -60))
-
 
