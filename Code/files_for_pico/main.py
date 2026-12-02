@@ -25,13 +25,27 @@ ROBOT_CENTER_X = 0 # replace with distance from robot's middle
 ROBOT_CENTER_Y = 0 # -"-
 
 def main():
-    conveyor.servo_on()
+    conveyor.servo_off()
+    
+    
+    #Initial rise
+#     init_angles = kinematics.inverse_kinematics(OUTLET_X, OUTLET_Y, OUTLET_Z)
+#     
+#     init_steps = steppers.angles_to_steps(
+#             init_angles[0] - state.currentAngles[0],
+#             init_angles[1] - state.currentAngles[1],
+#             init_angles[2] - state.currentAngles[2]
+#         )
+#     
+#     steppers.move_steppers([init_steps[0], init_steps[1], init_steps[2]])
+#     state.update_angles_state([init_angles[0], init_angles[1], init_angles[2]])
+#     
 
     try:
         while True:
             # Pi 4 sends a line such as "125,280\n" over USB.
             coordinates = receive_coordinates()
-
+            #print(coordinates)
 
             if coordinates is None:
                 time.sleep_ms(10)
@@ -61,13 +75,11 @@ def main():
 
             angle1, angle2, angle3 = ball_angles
             print(angle1, angle2, angle3)
-            
             steps1, steps2, steps3 = steppers.angles_to_steps(
                 angle1 - state.currentAngles[0],
                 angle2 - state.currentAngles[1],
                 angle3 - state.currentAngles[2]
             )
-
             conveyor.servo_off()
             steppers.move_steppers([steps1, steps2, steps3])
             state.update_angles_state([angle1, angle2, angle3])

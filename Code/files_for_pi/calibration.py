@@ -1,11 +1,10 @@
 import time
 import cv2
 import numpy as np
-import vision_config
+import files_for_pi.vision_config as vision_config
 
 corners = []
 perspective_matrix = None
-
 
 def select_corner(event, x, y, flags, param):
     """

@@ -8,8 +8,8 @@ import time
 
 import cv2
 import serial
-import vision
-import calibration
+import files_for_pi.vision as vision
+import files_for_pi.calibration as calibration
 
 
 PICO_PORT = "/dev/ttyACM0"
@@ -59,10 +59,12 @@ def calibrate_plate(camera):
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q") or key == 27:
                 raise KeyboardInterrupt("Kalibreerimine katkestati")
+            
             if key == ord("r"):
                 calibration.corners.clear()
                 calibration.perspective_matrix = None
                 print("Nurgad lähtestatud. Vali uuesti.")
+                
             if key in (10, 13) and calibration.perspective_matrix is not None:
                 print("Plaadi kalibreerimine valmis. Alustan pallituvastust.")
                 return
