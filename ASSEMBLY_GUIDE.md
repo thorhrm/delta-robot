@@ -60,9 +60,12 @@
 
 **Guide:**
 
-1. Add heat-insert to the top of the bicep, for attaching it to the stepper rod.
+1. Add heat-insert to the top of the bicep, for attaching it to the stepper rod. (See picture 1)
 
 2. Attach a M3*12 bolt for tightening it later.
+
+![Bicep with heat insert](visuals/assembly_guide/bicep.jpg)
+_picture 1_
 
 ---
 
@@ -82,15 +85,20 @@
 
 1. Attach the bearing to their designated slots.
 
-2. Add the biceps bigger size between the bearing and stepper slot.
+2. Add the biceps bigger side between the bearing and stepper slot.
 
-3. Attach the stepper making sure its rod penetrates both the bicep and the bearing.
+3. Attach the stepper making sure its rod penetrates both the bicep and the bearing. (See picture 1)
 
 4. Attach 4x M3*6 bolts to stepper.
 
 5. Center the bicep in regards of the slit and tighten it to the rod.
 
 >Repeat 2 more times.
+
+![Base with stepper](visuals/assembly_guide/bicep_stepper_assembly.jpg)
+_picture 2_
+![Base assembly](visuals/assembly_guide/base_assembly.jpg)
+_picture 3_
 
 ---
 
