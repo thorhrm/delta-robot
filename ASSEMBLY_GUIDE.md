@@ -24,6 +24,8 @@
 
    3. [Conveyor base assembly](/ASSEMBLY_GUIDE.md#3-conveyor-base-assembly)
 
+3. [Full project assembly](/ASSEMBLY_GUIDE.md#full-project-assembly)
+
 ## Delta robot
 
 ### Required hardware:
@@ -52,6 +54,12 @@
 
 - 18x M3 nuts
 
+- 1x suction cup
+
+- 1x vacuum pump
+
+- 70cm tubing
+
 ---
 
 ### 1. Bicep preparation
@@ -70,8 +78,7 @@
 
 2. Attach a M3*12 bolt for tightening it later.
 
-![Bicep with heat insert](visuals/assembly_guide/bicep.jpg)
-_picture 1_
+<img src="visuals/assembly_guide/bicep.jpg" alt="Picture 1" height="200"/>
 
 ---
 
@@ -101,10 +108,8 @@ _picture 1_
 
 >Repeat 2 more times.
 
-![Base with stepper](visuals/assembly_guide/bicep_stepper_assembly.jpg)
-_picture 2_
-![Base assembly](visuals/assembly_guide/base_assembly.jpg)
-_picture 3_
+<img src="visuals/assembly_guide/bicep_stepper_assembly.jpg" alt="Picture 2" height="200"/>
+<img src="visuals/assembly_guide/base_assembly.jpg" alt="Picture 3" height="200"/>
 
 ---
 
@@ -181,7 +186,17 @@ _picture 3_
 
 ### 6. End effector
 
-**TODO**
+**\* Will be added when suction cup connection is figured out**
+
+<ins>Items:</ins>
+
+- 1x assembled moving platform
+
+- 1x suction cup
+
+- 1x vacuum pump
+
+- 70cm tubing
 
 ---
 ---
@@ -223,7 +238,7 @@ _picture 3_
 
 ---
 
-### 1. conveyor belt assembly
+### 1. Conveyor belt assembly
 
 <ins>Items:</ins>
 
@@ -232,6 +247,7 @@ _picture 3_
 - 30x conveyor ball holder ends
 
 - 30x paper clips (1 mm diameter) (1 Paperclip is long enough to be used for connecting multiple parts)
+
 **Guide:**
 
 1. Connect conveyor ball holders and ball holder ends together.
@@ -272,6 +288,7 @@ _picture 3_
 ### 3. Conveyor base assembly
 
 <ins>Items:</ins>
+
 - 1x motor assembly
 
 - 1x base plate
@@ -306,6 +323,53 @@ _picture 3_
 
 6. Turn the plate around and mount 2x L brackets using 2 screws on both sides of the L bracket.
 
-
-
 ---
+---
+
+## Full project assembly
+
+### Required hardware:
+
+<ins>Items:</ins>
+
+- 1x assembled delta robot
+
+- 1x assembled conveyor with baseplate
+
+- 1x 830pts breadboard
+
+- 3x MP6500 stepper driver
+
+- 2x N-channel MOSFET
+
+- 1x TC427CPA mosfet driver
+
+- 2x Electrolytic capacitor 100 µF
+
+- 2x Diode
+
+- 1x Raspberry Pi Pico
+
+- 1x Raspberry Pi 4B with SD-card
+
+- 1x Logitech C170 webcam
+
+- 1x 12V powerbank with barrel jack to jumper cable
+
+- 1x Micro USB to USB A (Male - Male)
+
+- Variety of breadboard wires
+
+- 1x scatter plate
+
+**Guide:**
+
+1. Attach the scatter plate lining it up with the conveyor.
+
+2. Attach the delta robot lining its 0, 0 up with scatter plates bottom left corner when looking at it from the inlet side. Add the camera to the delta robot frame facing down to the scatter plate.
+
+3. Wire everything up on the breadboard and connect the Pico with Raspberry Pi 4B.
+
+<img src="visuals/g22_project_schematic_v0.png" alt="Picture 3" height="800"/>
+
+4. Move on to [Getting the robot to run](/HOW_TO_RUN.md)
