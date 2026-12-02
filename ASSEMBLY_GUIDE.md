@@ -16,7 +16,13 @@
 
     6. [End effector](/ASSEMBLY_GUIDE.md#6-end-effector)
 
-2. [Conveyer](/ASSEMBLY_GUIDE.md#conveyer)
+2. [Conveyor](/ASSEMBLY_GUIDE.md#conveyor)
+
+   1. [Conveyor belt assembly](/ASSEMBLY_GUIDE.md#1-conveyor-belt-assembly)
+
+   2. [Motor assembly](/ASSEMBLY_GUIDE.md#2-motor-assembly)
+
+   3. [Conveyor base assembly](/ASSEMBLY_GUIDE.md#3-conveyor-base-assembly)
 
 ## Delta robot
 
@@ -180,6 +186,126 @@ _picture 3_
 ---
 ---
 
-## Conveyer
+## Conveyor
 
-**TODO**
+### Required hardware:
+- 1x Geared motor (3-12 V)
+
+- 1x Base plate
+
+- 1x Support plate
+
+- 1x Motor holder
+
+- 1x conveyor belt mover
+
+- 1x conveyor belt start part
+
+- 3x conveyor stabilisers
+
+- 1x Ball guide
+
+- 1x 5V voltage regulator
+
+- 0.5 m of 0.3 mm wiring 
+
+- 16x 4x10 mm screws
+
+- 30x Paper clips (1 mm diameter)
+
+- 30x conveyor ball holders
+
+- 30x conveyor ball holder ends
+
+- 2x L-brackets
+
+- 2x M3x10 mm bolts
+
+---
+
+### 1. conveyor belt assembly
+
+<ins>Items:</ins>
+
+- 30x conveyor ball holders
+
+- 30x conveyor ball holder ends
+
+- 30x paper clips (1 mm diameter) (1 Paperclip is long enough to be used for connecting multiple parts)
+**Guide:**
+
+1. Connect conveyor ball holders and ball holder ends together.
+
+2. Insert a paper clip thru them and bend the ends.
+
+3. Cut the overlapping part of the paperclip. 
+
+> Repeat until all the conveyor belt parts are connected.
+---
+
+### 2. Motor assembly
+
+<ins>Items:</ins>
+
+- 1x geared motor (voltage range 3-12 V)
+
+- 1x Motor holder
+
+- 1x 5V voltage regulator
+
+- 2x M3x10 bolts
+
+- 0.5 m of 0.3 mm wiring 
+
+**Guide:**
+
+1. Cut the wire into 4 equal length pieces and strip their ends.
+
+2. Solder two wires to the motor and to the output terminals of the voltage regulator. (Make sure to match the positive (+) and negative (-) connections.)
+
+3. Solder 2 of the leftover wires to the input part of the voltage regulator.
+
+4. Connect the motor holder to the motor with 2x M3x10 bolts
+
+---
+
+### 3. Conveyor base assembly
+
+<ins>Items:</ins>
+- 1x motor assembly
+
+- 1x base plate
+
+- 1x support plate
+
+- 1x conveyor belt mover
+
+- 1x conveyor belt start part
+
+- 3x conveyor stabilisers
+
+- 1x ball guider
+
+- 1x conveyor belt
+
+- 16x 4x10 screws
+
+- 2x L brackets
+
+**Guide:**
+
+1. Cut a motor sized hole to the end of the conveyor location on the plate.
+
+2. Mount the motor assembly using 2x screws.
+
+3. Measure out the start of the conveyor and mount the conveyor belt start part with 2x screws.
+
+4. Connect one end of the conveyor belt to conveyor belt start part and the other one to the motor using conveyor belt mover.
+
+5. Mount 3x conveyor stabilisers using 2x screws below the upper conveyor belt where necessary.  
+
+6. Turn the plate around and mount 2x L brackets using 2 screws on both sides of the L bracket.
+
+
+
+---
