@@ -1,1 +1,1 @@
-{'Hminimum': 0, 'Sminimum': 0, 'Vminimum': 0, 'Hmaximum': 162, 'Smaximum': 33, 'Vmaximum': 255, 'Exposure': 30, 'WhiteB': 0}
+{'Hminimum': 7, 'Sminimum': 116, 'Vminimum': 119, 'Hmaximum': 97, 'Smaximum': 171, 'Vmaximum': 207, 'Exposure': 16, 'WhiteB': 3934}

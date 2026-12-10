@@ -8,8 +8,8 @@ import time
 
 import cv2
 import serial
-import files_for_pi.vision as vision
-import files_for_pi.calibration as calibration
+import vision as vision
+import calibration as calibration
 
 
 PICO_PORT = "/dev/ttyACM0"
@@ -75,6 +75,8 @@ def calibrate_plate(camera):
 def main():
     camera = vision.init_camera()
 
+    pico_busy = False
+
     try:
         if not camera.isOpened():
             raise RuntimeError("Kaamerat ei õnnestunud avada")
@@ -117,20 +119,20 @@ def main():
                                 stable_position = current_position
                                 stable_since = current_time
                         
-                        if current_time - stable_since >= STABLE_TIME:
+                            if current_time - stable_since >= STABLE_TIME and not pico_busy:
 
-                            y, x = current_position
-                            #x = -x
-                            y = -y
+                                y, x = current_position
+                                #x = -x
+                                y = -y
 
-                            message = f"{x:.2f},{y:.2f}\n"
-                            sent_bytes = pico.write(message.encode("ascii"))
-                            pico.flush()
-                            print("Pall peatunud! Saadetud Picole:", x, y)
-                            print("Usb kaudu kirjutatud baite: ", sent_bytes)
+                                message = f"{x:.2f},{y:.2f}\n"
+                                sent_bytes = pico.write(message.encode("ascii"))
+                                pico.flush()
+                                print("Pall peatunud! Saadetud Picole:", x, y)
+                                print("Usb kaudu kirjutatud baite: ", sent_bytes)
 
-                            ball_sent = True
-
+                                ball_sent = True
+                                pico_busy = True
                 else:
                     stable_position = None
                     stable_since = None
@@ -140,12 +142,16 @@ def main():
                         ball_sent = False
                     
 
-                # Read optional ACK messages so the USB receive buffer stays empty.
+                # Read messages from Pico
                 if pico.in_waiting:
                     response = pico.read(pico.in_waiting).decode(
                         "utf-8", errors="replace"
                     ).strip()
+
                     if response:
+                        if "DONE" in response:
+                            pico_busy = False
+
                         print("Pico vastus:", response)
 
                 time.sleep(0.1)

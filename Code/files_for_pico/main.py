@@ -14,15 +14,15 @@ import time
 from usb_receiver import receive_coordinates
 
 
-BALL_Z = -290
-OUTLET_X = -20
-OUTLET_Y = -140
-OUTLET_Z = -220
+BALL_Z = -301
+OUTLET_X = -30
+OUTLET_Y = -150
+OUTLET_Z = -190
 PICKUP_WAIT_MS = 5000 # wait until suction complete
 RELEASE_WAIT_MS = 7000 # wait until release complete
 
-ROBOT_CENTER_X = 0 # replace with distance from robot's middle
-ROBOT_CENTER_Y = 0 # -"-
+ROBOT_CENTER_X = 2 # replace with distance from robot's middle
+ROBOT_CENTER_Y = 8# -"-
 
 def main():
     conveyor.servo_off()
@@ -55,7 +55,7 @@ def main():
             print(f"ACK:{camera_x},{camera_y}")
             
             conveyor.servo_off()
-            ball_x = camera_x - ROBOT_CENTER_X
+            ball_x = camera_x + ROBOT_CENTER_X
             ball_y = camera_y - ROBOT_CENTER_Y
 
             # These coordinates must already be in the robot's reference frame.
@@ -127,6 +127,7 @@ def main():
             state.update_angles_state([init_angles[0], init_angles[1], init_angles[2]])
             
             conveyor.servo_on()
+            print("DONE")
 
     finally:
         conveyor.servo_off()
@@ -135,6 +136,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
 
 
 

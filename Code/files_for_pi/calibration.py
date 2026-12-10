@@ -1,7 +1,7 @@
 import time
 import cv2
 import numpy as np
-import files_for_pi.vision_config as vision_config
+import vision_config as vision_config
 
 corners = []
 perspective_matrix = None
@@ -11,14 +11,17 @@ def select_corner(event, x, y, flags, param):
     Allows to choose 4 corners form the camera frame
     calculates the perspective matrix
     """
-    global perspective_matrix
+    global perspective_matrix, corners
 
     if event == cv2.EVENT_LBUTTONDOWN and len(corners) < 4:
-        corners.append([x, y])
+        #corners.append([x, y])
 
         print(f"Nurk {len(corners)}: ({x}, {y})")
+        
+        corners = [[180, 137], [342, 142],[342, 298], [174, 292]]
 
         if len(corners) == 4:
+            
             src_points = np.float32(corners)
 
             dst_points = np.float32([

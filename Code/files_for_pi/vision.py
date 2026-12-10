@@ -2,8 +2,8 @@
 
 import cv2
 import numpy as np
-import files_for_pi.vision_config as vision_config
-import files_for_pi.calibration as calibration
+import vision_config as vision_config
+import calibration as calibration
 
 # Reading the thresholding and camera parameters 
 Hmin, Smin, Vmin, Hmax, Smax, Vmax, exposure, WB = vision_config.get_values_from_file(

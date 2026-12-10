@@ -1,9 +1,9 @@
 
 import cv2
 import time
-import files_for_pi.vision as vision
-import files_for_pi.vision_config as vision_config
-import files_for_pi.calibration as calibration
+import vision as vision
+import vision_config as vision_config
+import calibration as calibration
 
 
 WIN_NAME = "Original"
@@ -76,6 +76,8 @@ try:
 
             x_coord = int(kp.pt[0])
             y_coord = int(kp.pt[1])
+            suurus = int(kp.size)
+            print(suurus)
 
             top_x, top_y = coordinates[i]
 
