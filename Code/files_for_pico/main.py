@@ -100,18 +100,18 @@ class Steppers:
 
     def init_microstep(self):
         """Assign correct values for correct microstep"""
-        microstepping = self.config.MICROSTEP
+        microstepping = self.config.MICROSTEPS
         MS_1, MS_2 = config.MS_1, config.MS_2
         if microstepping == 1:
             MS_1.value(0)
             MS_2.value(0)
-        if microstepping == 2:
+        elif microstepping == 2:
             MS_1.value(1)
             MS_2.value(0)
-        if microstepping == 4:
+        elif microstepping == 4:
             MS_1.value(0)
             MS_2.value(1)
-        if microstepping == 8:
+        elif microstepping == 8:
             MS_1.value(1)
             MS_2.value(1)
         else:
@@ -120,7 +120,7 @@ class Steppers:
     def update_angles_state(self, new_angles:list):
         """Add new angles to angle state variable"""
         for i, _ in enumerate(self.current_angles):
-            current_angles[i] = new_angles[i]
+            self.current_angles[i] = new_angles[i]
 
 
 class Actuators:
@@ -281,14 +281,12 @@ def main():
                 config.OUTLET_X, config.OUTLET_Y, config.OUTLET_Z
             )
 
-
             # Refuse an impossible target before moving any motors.
             if ball_angles is None or outlet_angles is None:
                 print("Kättesaamatu asukoht:", coordinates)
                 continue
 
             angle1, angle2, angle3 = ball_angles
-            print(angle1, angle2, angle3)
             steps1, steps2, steps3 = steppers.angles_to_steps(
                 angle1 - steppers.current_angles[0],
                 angle2 - steppers.current_angles[1],
