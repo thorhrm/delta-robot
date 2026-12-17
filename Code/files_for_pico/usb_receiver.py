@@ -15,6 +15,7 @@ def receive_coordinates():
 
     while _poll.poll(0):
         char = sys.stdin.read(1)
+        
         if not char:
             break
 
@@ -24,14 +25,14 @@ def receive_coordinates():
 
             try:
                 x_text, y_text = message.split(",")
-                return int(x_text), int(y_text)
+                return float(x_text), float(y_text)
             except ValueError:
                 continue
 
         elif char != "\r":
             _buffer += char
+
             if len(_buffer) > 50:
                 _buffer = ""
 
     return None
-

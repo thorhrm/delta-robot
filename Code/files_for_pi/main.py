@@ -8,13 +8,16 @@ import time
 
 import cv2
 import serial
-import vision
-import calibration
+import vision as vision
+import calibration as calibration
 
 
 PICO_PORT = "/dev/ttyACM0"
 BAUD_RATE = 115200
 CALIBRATION_WINDOW = "Plaadi nelja nurga valimine"
+
+STABLE_TIME = 0.6
+STABLE_DISTANCE = 1.5 
 
 
 def calibrate_plate(camera):
@@ -56,10 +59,12 @@ def calibrate_plate(camera):
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q") or key == 27:
                 raise KeyboardInterrupt("Kalibreerimine katkestati")
+            
             if key == ord("r"):
                 calibration.corners.clear()
                 calibration.perspective_matrix = None
                 print("Nurgad lähtestatud. Vali uuesti.")
+                
             if key in (10, 13) and calibration.perspective_matrix is not None:
                 print("Plaadi kalibreerimine valmis. Alustan pallituvastust.")
                 return
@@ -70,41 +75,83 @@ def calibrate_plate(camera):
 def main():
     camera = vision.init_camera()
 
+    pico_busy = False
+
     try:
         if not camera.isOpened():
             raise RuntimeError("Kaamerat ei õnnestunud avada")
 
         # Do not open the Pico USB port until calibration has been confirmed.
-        #calibrate_plate(camera)
+        calibrate_plate(camera)
 
         with serial.Serial(PICO_PORT, BAUD_RATE, timeout=0) as pico:
-            time.sleep(1)
+            time.sleep(3)
             ball_sent = False
+            empty_frames = 0
+
+            stable_position = None
+            stable_since = None    
 
             while True:
                 _, _, img_reversed = vision.get_thresholded_image(camera)
                 coordinates, _ = vision.get_ball_coordinates(img_reversed)
 
-                if coordinates and not ball_sent:
-                    x, y = coordinates[0]
-                    x = x - 100
-                    y = 0    
-                    x = int(input("Sisesta x koordinaat: "))
-                    y = int(input("Sisesta y koordinaat: "))
-                    message = "{},{}\n".format(int(x), int(y))
-                    pico.write(message.encode("ascii"))
-                    print("Saadetud Picole:", x, y)
-                    ball_sent = True
-                elif not coordinates:
-                    # When the ball disappears, allow the next one to be sent.
-                    ball_sent = False
+                if coordinates:
+                    
+                    
+                    empty_frames = 0
 
-                # Read optional ACK messages so the USB receive buffer stays empty.
+                    if not ball_sent:
+                        current_position = coordinates[0]
+                        current_time = time.monotonic()
+
+                        if stable_position is None:
+                            stable_position = current_position
+                            stable_since = current_time
+
+                        else:
+                            dx = current_position[0] - stable_position[0]
+                            dy = current_position[1] - stable_position[1]
+
+                            distance = (dx**2 + dy **2)**0.5
+
+                            if distance > STABLE_DISTANCE:
+                                stable_position = current_position
+                                stable_since = current_time
+                        
+                            if current_time - stable_since >= STABLE_TIME and not pico_busy:
+
+                                y, x = current_position
+                                #x = -x
+                                y = -y
+
+                                message = f"{x:.2f},{y:.2f}\n"
+                                sent_bytes = pico.write(message.encode("ascii"))
+                                pico.flush()
+                                print("Pall peatunud! Saadetud Picole:", x, y)
+                                print("Usb kaudu kirjutatud baite: ", sent_bytes)
+
+                                ball_sent = True
+                                pico_busy = True
+                else:
+                    stable_position = None
+                    stable_since = None
+
+                    # Allow next ball only after 10 consecutive empty frames
+                    if empty_frames == 0:
+                        ball_sent = False
+                    
+
+                # Read messages from Pico
                 if pico.in_waiting:
                     response = pico.read(pico.in_waiting).decode(
                         "utf-8", errors="replace"
                     ).strip()
+
                     if response:
+                        if "DONE" in response:
+                            pico_busy = False
+
                         print("Pico vastus:", response)
 
                 time.sleep(0.1)
