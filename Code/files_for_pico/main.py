@@ -25,11 +25,11 @@ class Config:
         self.MS_2 = Pin(27, Pin.OUT)
 
         # STEPPER CONFIGURATIONS
-        self.MICROSTEPS = 1 # 1; 2; 4; 8
-        self.STEPPER_SLEEP = 4000 / self.MICROSTEPS
+        self.MICROSTEPS = 8 # 1; 2; 4; 8
+        self.STEPPER_SLEEP = int(2000 / self.MICROSTEPS)
         self.GEAR_RATIO = 1
         self.STEPS_PER_REVOLUTION = 200
-        self.STEPS_PER_DEG = self.STEPS_PER_REVOLUTION * self.MICROSTEPS * self.GEAR_RATIO / 360
+        self.STEPS_PER_DEGREE = self.STEPS_PER_REVOLUTION * self.MICROSTEPS * self.GEAR_RATIO / 360
 
         # ROBOT DIMENSIONS (mm)
         self.BASE_SIDE: float =  340
@@ -66,9 +66,9 @@ class Steppers:
         """Bresenham's line algorithm"""
         for i in range(len(steps)):
             if steps[i] >= 0:
-                config.STEPPERS[i+1]["dir"].value(0) # up
+                config.STEPPERS[i+1]["dir"].values(0) # up
             else:
-                config.STEPPERS[i+1]["dir"].value(1) # down
+                config.STEPPERS[i+1]["dir"].values(1) # down
 
         steps = [abs(s) for s in steps]
         max_steps = max(steps)
@@ -90,12 +90,12 @@ class Steppers:
 
     def disable(self):
         """Disable steppers"""
-        for stepper in config.STEPPERS.items():
+        for stepper in config.STEPPERS.values():
             stepper["enable"].value(1)
 
     def enable(self):
         """Enable steppers"""
-        for stepper in config.STEPPERS.items():
+        for stepper in config.STEPPERS.values():
             stepper["enable"].value(0)
 
     def init_microstep(self):
