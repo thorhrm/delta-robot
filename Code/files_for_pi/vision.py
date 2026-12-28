@@ -2,8 +2,8 @@
 
 import cv2
 import numpy as np
-import files_for_pi.vision_config as vision_config
-import files_for_pi.calibration as calibration
+import vision_config as vision_config
+import calibration as calibration
 
 # Reading the thresholding and camera parameters 
 Hmin, Smin, Vmin, Hmax, Smax, Vmax, exposure, WB = vision_config.get_values_from_file(
@@ -24,6 +24,8 @@ blobparams.filterByInertia = vision_config.filterByInertia
 blobparams.filterByConvexity = vision_config.filterByConvexity
 
 blobparams.minDistBetweenBlobs = vision_config.minDistBetweenBlobs
+blobparams.filterByColor = True
+blobparams.blobColor = 0
 
 detector = cv2.SimpleBlobDetector_create(blobparams)
 
@@ -68,6 +70,20 @@ def init_camera():
 
     return camera
 
+def apply_roi_mask(thresholded):
+    if len(calibration.corners) != 4:
+        return thresholded
+
+    mask = np.zeros(thresholded.shape[:2], dtype=np.uint8)
+    points = np.array(calibration.corners, dtype=np.int32)
+
+    cv2.fillPoly(mask, [points], 255)
+
+    masked_image = thresholded.copy()
+    masked_image[mask == 0] = 255
+
+    return masked_image
+
 
 def get_thresholded_image(camera):
     """
@@ -89,7 +105,7 @@ def get_thresholded_image(camera):
     )
 
     # Inverting the thresholded image
-    img_reversed = cv2.bitwise_not(thresholded) # might not be used
+    img_reversed = thresholded # might not be used
 
     # Valge ääre lisamine pildile
     img_reversed = cv2.rectangle(
@@ -110,7 +126,8 @@ def get_ball_coordinates(img_reversed):
     Teisendab koordinaadid plaadi pealtvaatesse.
     Tagastab koordinaadid ja tuvastatud võtmepunktid.
     """
-    keypoints = detector.detect(img_reversed)
+    masked_image = apply_roi_mask(img_reversed)
+    keypoints = detector.detect(masked_image)
     coordinates = []
 
     if keypoints:
